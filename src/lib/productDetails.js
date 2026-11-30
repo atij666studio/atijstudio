@@ -223,7 +223,6 @@ export const productDetails = {
       {
         version: "v1.2.18",
         date: "November 2026",
-        note: "Windows and Linux are out now; the macOS installer follows shortly.",
         items: [
           "Factory presets re-tuned by ear and by measurement: less harsh high end on the high-gain presets, fuller cleans, matched loudness across all 64 presets and less hiss.",
           "One layout for every factory preset: gate, boost, pitch and drives before the amp, AMP in slot 4, CAB in slot 5, EQ and modulation after it, DELAY in slot 7 and REVERB last. Easy to find your way round, and a good starting point for your own presets.",
