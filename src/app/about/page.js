@@ -57,7 +57,7 @@ export default function AboutPage() {
                   href={c.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="card block h-full transition-all duration-300 hover:-translate-y-1 hover:border-accent/50"
+                  className="card block h-full transition-all duration-300 hover:-translate-y-1 hover:-rotate-1"
                 >
                   <h3 className="font-display text-lg font-semibold">{c.name}</h3>
                   <p className="mt-1 text-sm text-accent-2">{c.by}</p>

@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icons";
 import { ParallaxLayer } from "@/components/motion/Parallax";
 import { HeroGroup, HeroItem, Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { GallerySection, Specs } from "@/components/ProductSections";
+import SoundPreview from "@/components/SoundPreview";
 import { productDetails } from "@/lib/productDetails";
 import { asset, products, site } from "@/lib/site";
 
@@ -46,7 +47,7 @@ export default function SoulCrusherPage() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-border">
+      <section className="night relative overflow-hidden border-b border-border bg-background">
         <ParallaxLayer src={asset("/soulcrusher/bg.png")} className="opacity-40" strength={25} />
         <div
           className="absolute inset-0"
@@ -106,6 +107,8 @@ export default function SoulCrusherPage() {
           )}
         </HeroGroup>
       </section>
+
+      <SoundPreview slug="soulcrusher" name="SoulCrusher" />
 
       {/* Features */}
       <section className="border-b border-border py-24">

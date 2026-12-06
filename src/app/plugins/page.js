@@ -46,9 +46,7 @@ export default function PluginsPage() {
                   const available = product.status === "available";
                   const Card = (
                     <div
-                      className={`card h-full transition-all duration-300 hover:-translate-y-1 hover:border-accent/50 ${
-                        available ? "border-accent/30" : ""
-                      }`}
+                      className="card h-full transition-all duration-300 hover:-translate-y-1 hover:-rotate-1"
                     >
                       {product.image && (
                         <div className="-mx-1 -mt-1 mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-surface-2">

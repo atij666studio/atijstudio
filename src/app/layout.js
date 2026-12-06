@@ -1,19 +1,25 @@
-import { Inter, Rajdhani } from "next/font/google";
+import { Bangers, Nunito, Patrick_Hand } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/motion/MotionProvider";
 import { site } from "@/lib/site";
 
-const body = Inter({
+const body = Nunito({
   variable: "--font-body",
   subsets: ["latin"],
 });
 
-const display = Rajdhani({
+const display = Bangers({
   variable: "--font-display",
   subsets: ["latin"],
-  weight: ["500", "600", "700"],
+  weight: "400",
+});
+
+const hand = Patrick_Hand({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: "400",
 });
 
 export const metadata = {
@@ -40,7 +46,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${body.variable} ${display.variable} h-full antialiased`}
+      className={`${body.variable} ${display.variable} ${hand.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <MotionProvider>

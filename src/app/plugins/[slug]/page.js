@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import SoundPreview from "@/components/SoundPreview";
 import DownloadButton from "@/components/DownloadButton";
 import { Icon } from "@/components/Icons";
 import { HeroGroup, HeroItem, Reveal } from "@/components/motion/Reveal";
@@ -63,7 +64,7 @@ export default async function ProductPage({ params }) {
                 {product.keyFeatures.map((f) => (
                   <li
                     key={f}
-                    className="rounded-full border border-accent/40 bg-accent/10 px-3 py-1 text-xs text-foreground sm:text-sm"
+                    className="rounded-full border border-border bg-surface px-3 py-1 text-xs text-foreground sm:text-sm"
                   >
                     {f}
                   </li>
@@ -101,7 +102,7 @@ export default async function ProductPage({ params }) {
 
         {hero && (
           <Reveal y={40} className="shell relative pb-20">
-            <div className="overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl">
+            <div className="frame">
               <Image
                 src={asset(hero.src)}
                 alt={hero.alt}
@@ -115,6 +116,7 @@ export default async function ProductPage({ params }) {
         )}
       </section>
 
+      <SoundPreview slug={slug} name={product.name} />
       <Overview details={details} />
       <Highlights details={details} />
       {/* Gallery: skip the screenshot already shown at the top of the page */}

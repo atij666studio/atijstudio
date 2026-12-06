@@ -1,5 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
+import SignalChain from "@/components/SignalChain";
+import StudioScene from "@/components/StudioScene";
 import DownloadButton from "@/components/DownloadButton";
 import { Icon } from "@/components/Icons";
 import { HeroGroup, HeroItem, Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
@@ -16,12 +18,13 @@ export default function Home() {
     <>
       {/* Hero */}
       <section className="grid-glow relative border-b border-border">
-        <HeroGroup className="shell flex flex-col items-start gap-6 py-24 md:py-32">
+        <div className="shell grid items-center gap-10 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr]">
+        <HeroGroup className="flex flex-col items-start gap-6">
           <HeroItem>
-            <span className="eyebrow">Free tools, built on Neural Amp Modeler</span>
+            <span className="eyebrow">Free guitar, mixing &amp; mastering plugins</span>
           </HeroItem>
           <HeroItem>
-            <h1 className="max-w-3xl font-display text-4xl font-semibold tracking-tight text-balance sm:text-5xl md:text-6xl">
+            <h1 className="max-w-3xl font-display text-5xl leading-tight text-balance sm:text-6xl md:text-7xl">
               Amp models that <span className="text-gradient">turn like a real amp</span> — not a preset switcher.
             </h1>
           </HeroItem>
@@ -37,8 +40,12 @@ export default function Home() {
             </Link>
           </HeroItem>
         </HeroGroup>
+          <StudioScene say="Plug in. It's free!" />
+        </div>
         <ScrollCue className="absolute bottom-8 left-0 right-0 hidden sm:flex" />
       </section>
+
+      <SignalChain />
 
       {/* Acknowledgement: NAM and TONE3000 */}
       <section id="built-on" className="scroll-mt-20 border-b border-border bg-surface/40 py-24">
@@ -234,7 +241,7 @@ export default function Home() {
             </Reveal>
 
             {flagship.image && (
-              <Reveal delay={0.1} y={32} className="overflow-hidden rounded-2xl border border-border bg-surface shadow-2xl">
+              <Reveal delay={0.1} y={32} className="frame rotate-1">
                 <Image
                   src={asset(flagship.image.src)}
                   alt={flagship.image.alt}
@@ -269,7 +276,7 @@ export default function Home() {
               <RevealItem key={product.name}>
                 <Link
                   href={`/plugins/${product.slug}`}
-                  className="card block h-full transition-all duration-300 hover:-translate-y-1 hover:border-accent/50"
+                  className="card block h-full transition-all duration-300 hover:-translate-y-1 hover:-rotate-1"
                 >
                 {product.image && (
                   <div className="-mx-1 -mt-1 mb-5 aspect-[16/10] overflow-hidden rounded-lg border border-border bg-surface-2">
@@ -316,7 +323,7 @@ export default function Home() {
                   href={feedbackUrl(product)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="card flex h-full items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-1 hover:border-accent/50"
+                  className="card flex h-full items-center justify-between gap-3 transition-all duration-300 hover:-translate-y-1 hover:-rotate-1"
                 >
                   <span>
                     <span className="block font-display font-semibold">{product.name}</span>
@@ -334,7 +341,7 @@ export default function Home() {
       <section className="grid-glow">
         <Reveal className="shell flex flex-col items-start gap-6 py-24 text-left" as="div">
           <h2 className="max-w-xl font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-            More is on the way.
+            Still tinkering. More soon.
           </h2>
           <p className="max-w-lg text-muted">
             New apps and updates land on this site first. Bookmark it (Ctrl+D, or Cmd+D on a Mac) and check back now

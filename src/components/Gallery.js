@@ -64,7 +64,7 @@ export default function Gallery({ images, name, layout = "feature" }) {
           role="dialog"
           aria-modal="true"
           aria-label={current.caption}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 sm:p-10"
+          className="night fixed inset-0 z-[100] flex flex-col items-center justify-center bg-black/90 p-4 sm:p-10"
           onClick={close}
         >
           <button

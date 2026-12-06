@@ -1,15 +1,30 @@
 @import "tailwindcss";
 
+/* Hand-drawn manga theme: cream paper, black ink, screen-printed colours. */
 :root {
-  --background: #0a0707;
-  --surface: #140f0f;
-  --surface-2: #1c1414;
-  --border-color: #302020;
-  --foreground: #f5efec;
-  --muted: #a89791;
-  --accent: #d92b2b;
-  --accent-2: #f5a623;
-  --accent-foreground: #0a0707;
+  --background: #f6eedc;
+  --surface: #fffaf0;
+  --surface-2: #efe3c8;
+  --border-color: #231b17;
+  --foreground: #231b17;
+  --muted: #5d5049;
+  --accent: #e4432f;
+  --accent-2: #a9321c;
+  --accent-foreground: #fffaf0;
+  --sun: #ffcf3f;
+  --sky: #8ed1d6;
+}
+
+/* Dark "night panel" for modals and the SoulCrusher hero. */
+.night {
+  --background: #171211;
+  --surface: #221a18;
+  --surface-2: #2e2321;
+  --border-color: #6b574d;
+  --foreground: #fff6e8;
+  --muted: #cbb9ad;
+  --accent-2: #ffb347;
+  color: var(--foreground);
 }
 
 @theme inline {
@@ -22,70 +37,115 @@
   --color-accent: var(--accent);
   --color-accent-2: var(--accent-2);
   --color-accent-foreground: var(--accent-foreground);
+  --color-sun: var(--sun);
+  --color-sky: var(--sky);
   --font-sans: var(--font-body);
   --font-display: var(--font-display);
+  --font-hand: var(--font-hand);
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* paper speckle */
+  background-image: radial-gradient(rgb(35 27 23 / 0.07) 1px, transparent 1.4px);
+  background-size: 14px 14px;
   color: var(--foreground);
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--accent-foreground);
+  background: var(--sun);
+  color: #231b17;
 }
 
-/* Reusable pieces kept as CSS so pages/components stay readable */
+h1.font-display,
+h2.font-display,
+h3.font-display {
+  font-weight: 400;
+  letter-spacing: 0.025em;
+}
+
 @layer components {
   .shell {
     @apply mx-auto w-full max-w-6xl px-6;
   }
 
+  /* hand-lettered sticky label */
   .eyebrow {
-    @apply inline-flex items-center gap-2 rounded-full border border-border bg-surface px-3 py-1 text-xs font-medium tracking-wide text-muted uppercase;
+    @apply inline-block border-2 border-border bg-sun px-3 py-0.5 font-hand text-base;
+    color: #231b17;
+    transform: rotate(-2deg);
+    box-shadow: 3px 3px 0 var(--border-color);
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-border px-5 py-2.5 text-sm font-bold;
+    border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+    box-shadow: 4px 4px 0 var(--border-color);
+    transition: transform 0.12s, box-shadow 0.12s;
   }
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-150 bg-foreground text-background hover:bg-accent-2;
+    @apply bg-accent text-accent-foreground;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-colors duration-150 border border-border bg-transparent text-foreground hover:border-accent/60 hover:bg-surface;
+    @apply bg-surface text-foreground;
   }
 
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: translate(-1px, -2px) rotate(-0.6deg);
+    box-shadow: 6px 7px 0 var(--border-color);
+  }
+
+  .btn-primary:active,
+  .btn-secondary:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--border-color);
+  }
+
+  /* inked panel with a slightly uneven outline */
   .card {
-    @apply rounded-2xl border border-border bg-surface p-6;
+    @apply border-2 border-border bg-surface p-6;
+    border-radius: 18px 6px 22px 8px / 8px 20px 6px 18px;
+    box-shadow: 6px 6px 0 var(--border-color);
+  }
+
+  .frame {
+    @apply overflow-hidden border-[3px] border-border bg-surface;
+    border-radius: 10px 4px 12px 5px;
+    box-shadow: 8px 8px 0 var(--border-color);
   }
 
   .tag {
-    @apply rounded-full border border-border px-2.5 py-0.5 text-xs text-muted;
+    @apply rounded-md border-[1.5px] border-border bg-surface px-2 py-0.5 text-xs text-foreground;
   }
 
   .tag-live {
-    @apply rounded-full border border-accent-2/40 bg-accent-2/10 px-2.5 py-0.5 text-xs font-medium text-accent-2;
+    @apply rounded-md border-[1.5px] border-border bg-sky px-2 py-0.5 text-xs font-bold;
+    color: #231b17;
   }
 
+  /* marker-pen highlight */
   .text-gradient {
-    background-image: linear-gradient(120deg, var(--accent), var(--accent-2));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+    color: var(--accent-2);
+    background: linear-gradient(transparent 62%, var(--sun) 62% 90%, transparent 90%);
+  }
+
+  .bubble {
+    @apply relative border-[3px] border-border bg-surface px-5 py-3 font-hand text-xl;
+    border-radius: 50% / 40%;
   }
 }
 
-/* Faint grid backdrop used behind the hero / CTA sections */
+/* manga speed lines + screentone, used behind heroes and closing panels */
 .grid-glow {
   background-image:
-    radial-gradient(circle at 15% 0%, color-mix(in srgb, var(--accent) 22%, transparent), transparent 55%),
-    radial-gradient(circle at 85% 20%, color-mix(in srgb, var(--accent-2) 16%, transparent), transparent 50%),
-    linear-gradient(to bottom, transparent, var(--background) 90%),
-    linear-gradient(color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px),
-    linear-gradient(90deg, color-mix(in srgb, var(--foreground) 6%, transparent) 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px;
-  background-position: 0 0, 0 0, 0 0, -1px -1px, -1px -1px;
+    radial-gradient(circle at center, var(--background) 30%, transparent 75%),
+    repeating-conic-gradient(from 0deg at 50% 50%, rgb(35 27 23 / 0.09) 0deg 0.7deg, transparent 0.7deg 5deg);
 }
