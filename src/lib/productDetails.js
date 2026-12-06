@@ -479,8 +479,8 @@ export const productDetails = {
     ],
     specs: [
       ["Type", "Audio-to-MIDI converter"],
-      ["Formats", "VST3 · CLAP · Standalone (plus AU on macOS)"],
-      ["Platforms", "Windows · macOS"],
+      ["Formats", "VST3 · CLAP · Standalone"],
+      ["Platforms", "Windows 10/11 (64-bit)"],
       ["Pitch range", "65 Hz – 1.5 kHz"],
       ["Timing", "Live (lowest latency) or Aligned (±5 ms with DAW delay compensation)"],
       ["Export", "MIDI per take, melody + drums, or all takes"],
