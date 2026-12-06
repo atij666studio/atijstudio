@@ -12,17 +12,61 @@ function claimPlayback(owner, stop) {
   current = { owner, stop };
 }
 
+function rms(buffer) {
+  let sum = 0;
+  let n = 0;
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    const data = buffer.getChannelData(c);
+    for (let i = 0; i < data.length; i++) sum += data[i] * data[i];
+    n += data.length;
+  }
+  return Math.sqrt(sum / Math.max(1, n)) || 1e-9;
+}
+
+function peak(buffer) {
+  let p = 0;
+  for (let c = 0; c < buffer.numberOfChannels; c++) {
+    const data = buffer.getChannelData(c);
+    for (let i = 0; i < data.length; i++) p = Math.max(p, Math.abs(data[i]));
+  }
+  return p || 1e-9;
+}
+
+// A row of buttons, one pressed (tones, takes or simulated knobs)
+function Chooser({ label, items, selected, onPick }) {
+  return (
+    <div className="flex flex-wrap justify-center gap-2" role="group" aria-label={label}>
+      {items.map((text, i) => (
+        <button
+          key={i}
+          type="button"
+          aria-pressed={selected === i}
+          onClick={() => onPick(i)}
+          className={`tag cursor-pointer text-sm ${selected === i ? "!bg-sun font-bold" : ""}`}
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
 // A pedal-style A/B player: both versions loop in step and the footswitch
-// fades between them, so you hear the same moment with and without.
+// fades between them, so you hear the same moment with and without. With real
+// recordings (src/lib/demos.js) there can be several tones (clean, edge of
+// breakup, high gain...) with several takes each; without, it plays a
+// simulation generated in the browser.
 export default function SoundPreview({ slug, name }) {
   const config = previews[slug];
-  const files = recordings[slug];
+  const tones = recordings[slug];
   const [playing, setPlaying] = useState(false);
   const [on, setOn] = useState(true);
   const [effect, setEffect] = useState(config?.effects[0][0]);
   const [knob, setKnob] = useState(0.5);
+  const [tone, setTone] = useState(0);
+  const [take, setTake] = useState(0);
   const [error, setError] = useState(false);
-  const audio = useRef({ ctx: null, nodes: null, startedAt: 0, request: 0, on: true });
+  const audio = useRef({ ctx: null, nodes: null, startedAt: 0, request: 0, on: true, levels: [1, 1], cache: new Map() });
 
   function silence() {
     const a = audio.current;
@@ -47,25 +91,48 @@ export default function SoundPreview({ slug, name }) {
 
   if (!config) return null;
 
-  async function load(ctx, fx, k) {
-    if (files) {
-      return Promise.all(
-        [files.dry, files.wet].map(async (url) => {
-          const res = await fetch(asset(url));
+  const currentTake = tones?.[tone]?.takes[take];
+
+  // decoded once per file, then reused
+  async function decode(ctx, url) {
+    const a = audio.current;
+    if (!a.cache.has(url)) {
+      a.cache.set(
+        url,
+        fetch(asset(url)).then(async (res) => {
           if (!res.ok) throw new Error(url);
           return ctx.decodeAudioData(await res.arrayBuffer());
         })
       );
     }
+    try {
+      return await a.cache.get(url);
+    } catch (e) {
+      a.cache.delete(url);
+      throw e;
+    }
+  }
+
+  async function load(ctx, fx, k, t, tk) {
+    if (tones) {
+      const chosen = tones[t].takes[tk];
+      const buffers = await Promise.all([decode(ctx, chosen.dry), decode(ctx, chosen.wet)]);
+      // match loudness (unless the plugin is meant to change it), without clipping
+      const keep = chosen.keepLevels ?? config.keepLevels;
+      let wetGain = keep ? 1 : rms(buffers[0]) / rms(buffers[1]);
+      wetGain = Math.min(wetGain, 0.98 / peak(buffers[1]));
+      return { buffers, levels: [1, wetGain] };
+    }
     const pair = makePair(config.source, fx, k, ctx.sampleRate);
-    return [pair.dry, pair.wet].map((data) => {
+    const buffers = [pair.dry, pair.wet].map((data) => {
       const buffer = ctx.createBuffer(1, data.length, ctx.sampleRate);
       buffer.getChannelData(0).set(data);
       return buffer;
     });
+    return { buffers, levels: [1, 1] };
   }
 
-  async function start(fx = effect, k = knob) {
+  async function start({ fx = effect, k = knob, t = tone, tk = take } = {}) {
     const a = audio.current;
     claimPlayback(a, stop);
     const request = ++a.request;
@@ -73,11 +140,12 @@ export default function SoundPreview({ slug, name }) {
     try {
       a.ctx ??= new (window.AudioContext || window.webkitAudioContext)();
       await a.ctx.resume();
-      const buffers = await load(a.ctx, fx, k);
+      const { buffers, levels } = await load(a.ctx, fx, k, t, tk);
       if (request !== a.request) return;
-      // keep the loop position when the knob or effect changes
+      // keep the loop position when the knob, effect, tone or take changes
       const offset = a.nodes ? (a.ctx.currentTime - a.startedAt) % buffers[0].duration : 0;
       silence();
+      a.levels = levels;
       const when = a.ctx.currentTime;
       const gains = [];
       const sources = buffers.map((buffer, i) => {
@@ -85,7 +153,7 @@ export default function SoundPreview({ slug, name }) {
         const gain = a.ctx.createGain();
         source.buffer = buffer;
         source.loop = true;
-        gain.gain.value = (i === 1) === a.on ? 1 : 0;
+        gain.gain.value = (i === 1) === a.on ? levels[i] : 0;
         source.connect(gain).connect(a.ctx.destination);
         source.start(when, offset);
         gains.push(gain);
@@ -106,7 +174,9 @@ export default function SoundPreview({ slug, name }) {
     const a = audio.current;
     a.on = !a.on;
     setOn(a.on);
-    a.nodes?.gains.forEach((g, i) => g.gain.setTargetAtTime((i === 1) === a.on ? 1 : 0, a.ctx.currentTime, 0.012));
+    a.nodes?.gains.forEach((g, i) =>
+      g.gain.setTargetAtTime((i === 1) === a.on ? a.levels[i] : 0, a.ctx.currentTime, 0.012)
+    );
   }
 
   return (
@@ -117,23 +187,40 @@ export default function SoundPreview({ slug, name }) {
         <p className="mt-2 text-muted">Press play, then stomp the footswitch while it loops.</p>
 
         <div className="card mt-6 flex flex-col items-center gap-5 text-center">
-          {!files && config.effects.length > 1 && (
-            <div className="flex flex-wrap justify-center gap-2" role="group" aria-label="Choose a knob">
-              {config.effects.map(([key, label]) => (
-                <button
-                  key={key}
-                  type="button"
-                  aria-pressed={effect === key}
-                  onClick={() => {
-                    setEffect(key);
-                    if (playing) start(key, knob);
-                  }}
-                  className={`tag cursor-pointer text-sm ${effect === key ? "!bg-sun font-bold" : ""}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+          {tones && tones.length > 1 && (
+            <Chooser
+              label="Choose a tone"
+              items={tones.map((g) => g.tone)}
+              selected={tone}
+              onPick={(i) => {
+                setTone(i);
+                setTake(0);
+                if (playing) start({ t: i, tk: 0 });
+              }}
+            />
+          )}
+          {tones && tones[tone].takes.length > 1 && (
+            <Chooser
+              label="Choose a take"
+              items={tones[tone].takes.map((tk, i) => tk.name ?? `Take ${i + 1}`)}
+              selected={take}
+              onPick={(i) => {
+                setTake(i);
+                if (playing) start({ tk: i });
+              }}
+            />
+          )}
+          {!tones && config.effects.length > 1 && (
+            <Chooser
+              label="Choose a knob"
+              items={config.effects.map(([, label]) => label)}
+              selected={config.effects.findIndex(([key]) => key === effect)}
+              onPick={(i) => {
+                const key = config.effects[i][0];
+                setEffect(key);
+                if (playing) start({ fx: key });
+              }}
+            />
           )}
 
           <div className="flex items-center gap-3 font-hand text-2xl" aria-live="polite">
@@ -155,7 +242,7 @@ export default function SoundPreview({ slug, name }) {
             STOMP
           </button>
 
-          {config.knob && !files && (
+          {config.knob && !tones && (
             <label className="flex w-full max-w-xs flex-col gap-1 font-hand text-lg">
               {config.knob}: {Math.round(knob * 10)}
               <input
@@ -167,7 +254,7 @@ export default function SoundPreview({ slug, name }) {
                 onChange={(e) => {
                   const k = Number(e.target.value);
                   setKnob(k);
-                  if (playing) start(effect, k);
+                  if (playing) start({ k });
                 }}
                 className="accent-accent"
               />
@@ -180,8 +267,10 @@ export default function SoundPreview({ slug, name }) {
 
           {error && <p className="text-sm text-accent-2">The audio couldn&apos;t be played in this browser.</p>}
           <p className="text-xs text-muted">
-            {files
-              ? `Recorded through ${name}.`
+            {tones
+              ? `Recorded through ${name}${tones.length > 1 ? `: ${tones[tone].tone}` : ""}${
+                  currentTake?.name ? `, ${currentTake.name}` : ""
+                }.${(currentTake?.keepLevels ?? config.keepLevels) ? "" : " Both versions are played at the same loudness."}`
               : `Simulated sound, generated in your browser to show the idea. It is not a recording of ${name}.`}
           </p>
         </div>

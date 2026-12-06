@@ -112,7 +112,7 @@ export const productDetails = {
       ["Type", "Live rig host and amp modeler"],
       ["Formats", "Standalone · VST3 · CLAP"],
       ["Platforms", "Windows 10/11 x64 · macOS 11+ (Universal) · Linux x86_64 · Linux ARM64 (Raspberry Pi 5)"],
-      ["Amp models", "NAM (A1 and A2) · Parametric NAM · AIDA-X · GuitarML"],
+      ["Amp models", "NAM (A1 and A2) · Omni models · AIDA-X · GuitarML"],
       ["Hosts plugins", "VST3 · CLAP · LV2 · AU (macOS)"],
       ["Audio", "ASIO, WASAPI, DirectSound · CoreAudio · ALSA, JACK, PipeWire"],
       ["Rig files", ".nsrig packages with models and IRs included"],
@@ -180,7 +180,7 @@ export const productDetails = {
       shot("atinamatic-tone", "ethereal-clean-amp", 1402, 816, "Ethereal Clean amp with its tone controls"),
       shot("atinamatic-tone", "screamer-distortion", 1402, 816, "Screamer Distortion pedal"),
       shot("atinamatic-tone", "room-reverb", 1402, 816, "Room Reverb with size, decay, pre-delay and EQ"),
-      shot("atinamatic-tone", "nam-loader", 1402, 816, "NAM block with a built-in capture loaded, calibration and gate, plus NAM CAPTURE and the Parametric NAM trainer (Windows standalone app)"),
+      shot("atinamatic-tone", "nam-loader", 1402, 816, "NAM block with a built-in capture loaded, calibration and gate, plus NAM CAPTURE and the Omni trainer (Windows standalone app)"),
       shot("atinamatic-tone", "advanced-looper", 1402, 816, "Advanced looper: four tracks, overdub, speed and stem split"),
       shot("atinamatic-tone", "advanced-tuner", 1402, 816, "Advanced tuner with strobe, stream and harmonic modes"),
       shot("atinamatic-tone", "gig-view", 1402, 816, "Gig view in HYBRID mode: footswitches A-D toggle blocks, E-H recall scenes"),
@@ -277,7 +277,7 @@ export const productDetails = {
           "Rig capture: the NAM capture wizard can capture the whole rig you built in the app, plugin blocks included. New NAM CAPTURE button in the NAM block.",
           "Footswitches A-H work like a Quad Cortex: PRESET loads presets 1-8 of the current bank, SCENE recalls scenes, STOMP toggles blocks, HYBRID gives A-D stomps and E-H scenes. The mode button cycles STOMP → SCENE → PRESET → HYBRID.",
           "The selected block glows in its own colour, so two blocks of the same type are easy to tell apart.",
-          "Train a Parametric NAM model from the profile menu.",
+          "Train an Omni model from the profile menu.",
           "Plugin windows open in the middle of the app; menus use the app's own style.",
         ],
       },
@@ -285,7 +285,7 @@ export const productDetails = {
         version: "v1.2.7",
         date: "November 2026",
         items: [
-          "Train your own captures with the Parametric NAM Trainer (Quick Start) in the Windows standalone app, on your NVIDIA graphics card when you have one.",
+          "Train your own captures with the Omni Trainer (Quick Start) in the Windows standalone app, on your NVIDIA graphics card when you have one.",
           "Models you train no longer record your folder path, so they're safe to share.",
           "New plug-in formats: CLAP and LV2 alongside VST3 (and AU on macOS).",
           "Installed plug-ins find the built-in NAM captures, IRs and reverb IRs on every format and system.",
@@ -305,10 +305,10 @@ export const productDetails = {
     ],
   },
 
-  "parametric-nam": {
+  "atinamatic-omni": {
     headline: "Turn the knob. Not the preset.",
     overview: [
-      "Most parametric amp captures are a handful of snapshots that switch at fixed knob positions. Parametric NAM trains one neural network that takes the knob's position as an input, so turning the virtual gain knob sweeps the tone smoothly, between and beyond the settings you captured.",
+      "Most amp captures that cover a knob are a handful of snapshots that switch at fixed knob positions. AtiNAMatiC Omni trains one neural network that takes the knob's position as an input, so turning the virtual gain knob sweeps the tone smoothly, between and beyond the settings you captured.",
       "It builds on Steven Atkinson's open-source Neural Amp Modeler, extending the idea so a knob becomes part of the model. Capture your amp, train the model, organize your rig and play it, all in one app.",
     ],
     highlights: [
@@ -326,7 +326,7 @@ export const productDetails = {
       },
       {
         title: "Plays everything",
-        description: "Besides its own parametric models, the Player loads regular NAM (including A2), AIDA-X and GuitarML models.",
+        description: "Besides its own Omni models, the Player loads regular NAM (including A2), AIDA-X and GuitarML models.",
       },
       {
         title: "Organizer and TONE3000",
@@ -338,14 +338,14 @@ export const productDetails = {
       },
     ],
     gallery: [
-      shot("parametric-nam", "main", 802, 1032, "The AtiNAMatiC amp head and 4×12 cab, with Quick Start, Capture, Trainer, Organizer and TONE3000 one click away"),
+      shot("atinamatic-omni", "main", 802, 1032, "The AtiNAMatiC amp head and 4×12 cab, with Quick Start, Capture, Trainer, Organizer and TONE3000 one click away"),
     ],
     specs: [
-      ["Type", "Parametric amp-capture trainer and player"],
+      ["Type", "Amp-capture trainer and player (the knob is part of the model)"],
       ["App", "Standalone app with Player, Quick Start, Capture, Trainer, Organizer and TONE3000"],
       ["Plugin", "VST3 · Standalone"],
       ["Platform", "Windows 10/11 x64"],
-      ["Plays", "Parametric NAM (.pnam.json) · NAM (A1/A2) · AIDA-X · GuitarML"],
+      ["Plays", "Omni models (.pnam.json) · NAM (A1/A2) · AIDA-X · GuitarML"],
     ],
   },
 
@@ -436,7 +436,7 @@ export const productDetails = {
       ["Type", "Tone matcher and amp rig"],
       ["Formats", "Standalone · VST3 · LV2 · AU (macOS)"],
       ["Platforms", "Windows 10/11 64-bit · macOS (Apple Silicon or Intel)"],
-      ["Amp models", "NAM (including A2) · Parametric NAM · GuitarML · AIDA-X"],
+      ["Amp models", "NAM (including A2) · Omni models · GuitarML · AIDA-X"],
       ["Cab IRs", ".wav · .aif · .flac"],
       ["References", ".wav · .aif · .mp3 · .flac · .ogg · .m4a"],
     ],
@@ -473,6 +473,18 @@ export const productDetails = {
         title: "Built-in sounds",
         description: "Hear your MIDI with real General MIDI instruments and drum kits, or load your own .sfz and .sf2 instruments.",
       },
+      {
+        title: "Retune while you listen",
+        description: "After an import, drag SENS to keep only the clear notes or catch the ghost notes too. It re-picks in a moment, with no re-import.",
+      },
+      {
+        title: "Vowel to MIDI",
+        description: "Sing \"oo\" to \"ee\" and VOWEL sends it as a controller, so your voice opens a synth's filter like a talk box.",
+      },
+      {
+        title: "Play chords (beta)",
+        description: "POLY turns keys, organ or a clean guitar into several notes at once. Strummed chords with doubled strings can lose notes.",
+      },
     ],
     gallery: [
       shot("neural-pitch", "main", 902, 748, "Drum mode: teach your sounds, then edit the result in the piano roll"),
@@ -496,7 +508,7 @@ export const productDetails = {
     highlights: [
       {
         title: "Two neural capture slots",
-        description: "Run NAM, ATIJ Parametric, AIDA-X and GuitarML captures as a filter stage and a drive stage.",
+        description: "Run NAM, AtiNAMatiC Omni, AIDA-X and GuitarML captures as a filter stage and a drive stage.",
       },
       {
         title: "Classic synth engine",
@@ -562,7 +574,7 @@ export const productDetails = {
       ["Formats", "VST3 · AU (macOS) · Standalone"],
       ["Platforms", "Windows 10/11 x64 · macOS (Apple Silicon + Intel) · Linux x86_64 · Linux ARM64"],
       ["Oscillators", "2, with unison, FM, ring mod and hard sync"],
-      ["Neural slots", "2 · NAM, ATIJ Parametric, AIDA-X, GuitarML"],
+      ["Neural slots", "2 · NAM, AtiNAMatiC Omni, AIDA-X, GuitarML"],
       ["Modulation", "8-slot matrix · 4 macros · MPE"],
       ["Presets", "302 factory presets"],
     ],

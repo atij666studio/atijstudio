@@ -1,7 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import AppTitle, { hasAppTitle } from "@/components/AppTitle";
+import BuiltOnNam from "@/components/BuiltOnNam";
 import SoundPreview from "@/components/SoundPreview";
+import TechTeaser from "@/components/TechTeaser";
 import DownloadButton from "@/components/DownloadButton";
 import { Icon } from "@/components/Icons";
 import { HeroGroup, HeroItem, Reveal } from "@/components/motion/Reveal";
@@ -53,7 +56,11 @@ export default async function ProductPage({ params }) {
             )}
           </HeroItem>
           <HeroItem>
-            <h1 className="font-display text-5xl font-semibold tracking-tight sm:text-6xl">{product.name}</h1>
+            {hasAppTitle(slug) ? (
+              <AppTitle slug={slug} name={product.name} />
+            ) : (
+              <h1 className="font-display text-5xl font-semibold tracking-tight sm:text-6xl">{product.name}</h1>
+            )}
           </HeroItem>
           <HeroItem>
             <p className="max-w-2xl text-lg text-muted sm:text-xl">{product.tagline}</p>
@@ -119,6 +126,7 @@ export default async function ProductPage({ params }) {
       <SoundPreview slug={slug} name={product.name} />
       <Overview details={details} />
       <Highlights details={details} />
+      {slug === "atinamatic-omni" && <TechTeaser />}
       {/* Gallery: skip the screenshot already shown at the top of the page */}
       <GallerySection
         details={{ ...details, gallery: (details.gallery ?? []).filter((g) => g.src !== hero?.src) }}
@@ -128,6 +136,7 @@ export default async function ProductPage({ params }) {
       <Install details={details} />
       <Changelog details={details} />
       <Credits details={details} />
+      {product.builtOnNam && <BuiltOnNam name={product.name} />}
 
       {/* Closing call to action */}
       <section className="grid-glow">

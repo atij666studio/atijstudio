@@ -11,16 +11,11 @@ export default function Footer() {
           <Logo />
           <p className="mt-3 text-sm text-muted">{site.tagline}</p>
           <p className="mt-3 text-xs text-muted">
-            Built on{" "}
-            <a
-              href="https://github.com/sdatkinson/neural-amp-modeler"
-              target="_blank"
-              rel="noreferrer"
-              className="underline decoration-border underline-offset-4 hover:text-foreground"
-            >
-              Neural Amp Modeler
-            </a>{" "}
-            by Steven Atkinson.
+            Built with a lot of open-source work.{" "}
+            <Link href="/about#thanks" className="underline decoration-border underline-offset-4 hover:text-foreground">
+              Thank you to everyone we build on
+            </Link>
+            .
           </p>
         </div>
 

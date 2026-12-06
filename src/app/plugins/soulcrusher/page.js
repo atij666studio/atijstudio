@@ -4,6 +4,7 @@ import { Icon } from "@/components/Icons";
 import { ParallaxLayer } from "@/components/motion/Parallax";
 import { HeroGroup, HeroItem, Reveal, RevealGroup, RevealItem } from "@/components/motion/Reveal";
 import { GallerySection, Specs } from "@/components/ProductSections";
+import BuiltOnNam from "@/components/BuiltOnNam";
 import SoundPreview from "@/components/SoundPreview";
 import { productDetails } from "@/lib/productDetails";
 import { asset, products, site } from "@/lib/site";
@@ -136,6 +137,7 @@ export default function SoulCrusherPage() {
 
       <GallerySection details={productDetails.soulcrusher} name="SoulCrusher" />
       <Specs details={productDetails.soulcrusher} />
+      <BuiltOnNam name="SoulCrusher" />
 
       {/* Credits */}
       <section className="py-24">

@@ -5,9 +5,9 @@
 export const site = {
   name: "ATIJ STUDIO",
   shortName: "ATIJ",
-  tagline: "Neural audio software for guitarists and producers.",
+  tagline: "Free plugins and apps for guitarists and producers.",
   description:
-    "Free guitar and audio software built on Steven Atkinson's open-source Neural Amp Modeler (NAM): amp modelers, a live rig host, mixing and mastering tools, a neural-capture synth, and a parametric NAM trainer.",
+    "Free audio software from one independent developer: amp sims and pedals, a live rig host, mixing and mastering tools, audio to MIDI, a synth and a DAW. No account, no sign-up.",
   url: "https://atij666studio.github.io/atijstudio", // change if you add a custom domain later (and clear basePath in next.config.mjs)
   email: "atij666studio@gmail.com",
   social: {
@@ -37,7 +37,6 @@ export function asset(path) {
 export const nav = [
   { href: "/", label: "Home" },
   { href: "/plugins", label: "Plugins" },
-  { href: "/technology", label: "Technology" },
   { href: "/about", label: "About" },
   { href: "/contact", label: "Contact" },
 ];
@@ -46,6 +45,7 @@ export const nav = [
 // on the /plugins and home pages:
 //   "available"   -> "Available now" (set `downloadUrl` to a direct download link)
 //   "coming-soon" -> "Coming soon"   (not released yet)
+// `builtOnNam: true` shows the Neural Amp Modeler / TONE3000 credits on its page.
 // `featured: true` puts a product in the big home-page section and the navbar button.
 // `image` is a screenshot in /public (cards, featured section, top of the product page).
 // Each product's page content (overview, gallery, specs) is in ./productDetails.js.
@@ -81,6 +81,7 @@ export const series = [
 export const products = [
   {
     slug: "neural-stage",
+    builtOnNam: true,
     name: "Neural Stage",
     series: "atinamatic",
     tagline: "Live guitar rig host built around NAM amp models",
@@ -103,6 +104,7 @@ export const products = [
   },
   {
     slug: "soulcrusher",
+    builtOnNam: true,
     name: "SoulCrusher",
     series: "more",
     version: "v2.9.0",
@@ -113,7 +115,7 @@ export const products = [
     status: "coming-soon",
     // Shown under the badge while it's coming soon. Set to null to hide.
     statusNote:
-      "Being upgraded to Parametric NAM captures, so every gain knob sweeps smoothly without losing clarity.",
+      "Being upgraded to AtiNAMatiC Omni captures, so every gain knob sweeps smoothly without losing clarity.",
     platform: "Windows 10/11 (64-bit)",
     price: "Free — donations welcome",
     downloadUrl: null, // TODO: direct download link
@@ -126,6 +128,7 @@ export const products = [
   },
   {
     slug: "atinamatic-tone",
+    builtOnNam: true,
     name: "AtiNAMatiC Tone",
     series: "atinamatic",
     tagline: "NAM amp sim, multi-effects and plugin host on a 32-slot routing grid",
@@ -158,24 +161,26 @@ export const products = [
     },
   },
   {
-    slug: "parametric-nam",
-    name: "Parametric NAM",
+    slug: "atinamatic-omni",
+    builtOnNam: true,
+    name: "AtiNAMatiC Omni",
     series: "atinamatic",
-    tagline: "True continuous parametric amp captures — player and trainer",
+    tagline: "Amp captures with knobs that really turn — trainer and player",
     description:
       "Train one neural network on several settings of a knob, then turn that knob smoothly in your DAW instead of jumping between snapshots. Also plays regular NAM/A2, AIDA-X and GuitarML models.",
-    tags: ["Parametric NAM", "Trainer", "Player"],
+    tags: ["Omni models", "Trainer", "Player"],
     status: "coming-soon",
     downloadUrl: null, // TODO: direct download link
     image: {
-      src: "/screenshots/parametric-nam/main.webp",
-      alt: "Parametric NAM trainer and player with its colourful amp head and 4x12 cabinet",
+      src: "/screenshots/atinamatic-omni/main.webp",
+      alt: "AtiNAMatiC Omni trainer and player with its colourful amp head and 4x12 cabinet",
       width: 802,
       height: 1032,
     },
   },
   {
     slug: "nmm-console",
+    builtOnNam: true,
     name: "NMM Console",
     series: "atinamatic",
     tagline: "Neural mix & mastering console",
@@ -193,6 +198,7 @@ export const products = [
   },
   {
     slug: "nex-audio",
+    builtOnNam: true,
     name: "Nex Audio",
     series: "atinamatic",
     tagline: "Reference-driven tone matching",
@@ -227,11 +233,12 @@ export const products = [
   },
   {
     slug: "arcsyn",
+    builtOnNam: true,
     name: "ArcSyn",
     series: "nex",
     tagline: "Neural capture synthesizer",
     description:
-      "A two-oscillator polyphonic synth with two neural capture slots that run real amps, pedals and outboard gear (NAM, ATIJ Parametric, AIDA-X, GuitarML) inside the signal path — plus a mod matrix, arpeggiator, sequencer, effects and 302 factory presets.",
+      "A two-oscillator polyphonic synth with two neural capture slots that run real amps, pedals and outboard gear (NAM, AtiNAMatiC Omni, AIDA-X, GuitarML) inside the signal path — plus a mod matrix, arpeggiator, sequencer, effects and 302 factory presets.",
     tags: ["Synth", "Neural Capture", "Instrument"],
     status: "available",
     version: "v2.0.0",
@@ -271,6 +278,7 @@ export const products = [
   },
   {
     slug: "tonematic",
+    builtOnNam: true,
     name: "ToneMatic",
     series: "more",
     tagline: "A fast, lightweight native DAW",
@@ -358,13 +366,13 @@ export const values = [
   },
 ];
 
-// Pulled from the Parametric NAM project's own README — keep this in sync
+// Pulled from the AtiNAMatiC Omni project's own README — keep this in sync
 // with that project if the pitch changes.
 export const technology = {
   eyebrow: "Signature technology",
   title: "A neural amp model that actually turns smoothly.",
   summary:
-    "Most \"parametric\" NAM captures bundle a handful of fixed snapshots and switch between them at set knob positions — turn the knob and you jump from one capture to the next. ATIJ's parametric engine trains a single neural network conditioned on the knob's value alongside the audio, so it genuinely interpolates — and extrapolates beyond — the settings it was trained on.",
+    "Most captures that cover a knob bundle a handful of fixed snapshots and switch between them at set knob positions — turn the knob and you jump from one capture to the next. AtiNAMatiC Omni trains a single neural network that takes the knob's value as an input alongside the audio, so it genuinely interpolates — and extrapolates beyond — the settings it was trained on.",
   howItWorks: [
     {
       step: "01",
@@ -383,5 +391,5 @@ export const technology = {
     },
   ],
   status:
-    "Coming soon as a free download. Parametric NAM builds on Steven Atkinson's open-source Neural Amp Modeler; its parametric training pipeline, model format and real-time engine are ATIJ's own work, written to make the knob a model input.",
+    "Coming soon as a free download. AtiNAMatiC Omni builds on Steven Atkinson's open-source Neural Amp Modeler; its training pipeline, Omni model format and real-time engine are ATIJ's own work, written to make the knob a model input.",
 };
