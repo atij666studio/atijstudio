@@ -442,10 +442,10 @@ export const productDetails = {
     ],
   },
 
-  "neural-pitch": {
+  "atinamatic-midi-extract": {
     headline: "Sing it, hum it, beatbox it. Get MIDI.",
     overview: [
-      "Neural Pitch turns your voice or any instrument into MIDI, live into your DAW, recorded into its own piano roll, or converted from an audio file.",
+      "MIDI Extract turns your voice or any instrument into MIDI, live into your DAW, recorded into its own piano roll, or converted from an audio file.",
       "It follows vibrato as pitch bend instead of chopping it into notes, adds in-key harmony, and turns beatboxing into drums you can teach your own sounds. Everything runs inside the plugin, with no internet needed.",
     ],
     highlights: [
@@ -487,14 +487,14 @@ export const productDetails = {
       },
     ],
     gallery: [
-      shot("neural-pitch", "main", 902, 748, "Drum mode: teach your sounds, then edit the result in the piano roll"),
+      shot("atinamatic-midi-extract", "main", 900, 720, "A song turned into MIDI: one take per instrument, ready to edit in the piano roll"),
     ],
     install: {
       platforms: [
         {
           name: "Windows 10/11",
           steps: [
-            "Download and run `AtiNAMatiC-NeuralPitch-1.1.1-Setup.exe`.",
+            "Download and run `AtiNAMatiC-MIDIExtract-1.1.1-Setup.exe`.",
             "If you see \"Windows protected your PC\", click More info, then Run anyway.",
             "Tick what you want (the app, VST3, CLAP) and finish.",
             "Rescan plug-ins in your DAW.",
@@ -515,7 +515,7 @@ export const productDetails = {
           steps: [
             "Download the Linux archive and extract it.",
             "In that folder, run `./install.sh`. It asks whether to install the app, VST3 and CLAP.",
-            "Start it with `A-NeuralPitch` or from your applications menu, and rescan plug-ins in your DAW.",
+            "Start it with `A-MIDIExtract` or from your applications menu, and rescan plug-ins in your DAW.",
           ],
           tip: "`./install.sh --all` installs everything, `--system` installs for all users, `--uninstall` removes it. Needs Ubuntu 22.04 / Debian 12 or newer.",
         },

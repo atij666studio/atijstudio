@@ -215,8 +215,8 @@ export const products = [
     },
   },
   {
-    slug: "neural-pitch",
-    name: "Neural Pitch",
+    slug: "atinamatic-midi-extract",
+    name: "AtiNAMatiC MIDI Extract",
     series: "atinamatic",
     tagline: "Audio to MIDI — sing, hum or beatbox it in",
     description:
@@ -227,10 +227,10 @@ export const products = [
     price: "Free",
     downloadUrl: null,
     // Code repo is private; installers are published in this public repo.
-    releaseRepo: "atij666studio/AtiNAMatiC-NeuralPitch-Downloads",
+    releaseRepo: "atij666studio/AtiNAMatiC-MIDIExtract-Downloads",
     image: {
-      src: "/screenshots/neural-pitch/main.webp",
-      alt: "Neural Pitch with drum-sound teaching, piano roll and detection settings",
+      src: "/screenshots/atinamatic-midi-extract/main.webp",
+      alt: "MIDI Extract with drum-sound teaching, piano roll and detection settings",
       width: 902,
       height: 748,
     },

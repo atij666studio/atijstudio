@@ -66,13 +66,22 @@ const neon = (c) => ({ color: c, textShadow: `0 0 ${u(4)} ${c}99` });
 // Every titled app: its scale and its plate. `scale` evens out the apps'
 // own title sizes (they range from 18 to 40 px in the apps).
 const TITLES = {
-  "neural-pitch": {
-    scale: 1.55,
-    plate: { background: "#14142a", boxShadow: `inset 0 ${u(-2)} 0 #7c3aed` },
+  "atinamatic-midi-extract": {
+    // The ATIJ TOOLS faceplate: walnut sides, sand plate, Georgia bold italic, tangerine rule
+    scale: 1.2,
+    plate: {
+      background: "#e7e1d4",
+      boxShadow: `inset ${u(6)} 0 0 #6b3a1f, inset ${u(-6)} 0 0 #6b3a1f, inset 0 ${u(-2)} 0 #e0702c`,
+      padding: `${u(12)} ${u(28)}`,
+    },
     content: (
-      <span className="flex flex-col items-start" style={{ fontFamily: VERDANA }}>
-        <span style={{ fontSize: u(22), fontWeight: 700, color: "#f0f0ff", lineHeight: 1.1 }}>NEURAL PITCH</span>
-        <span style={{ fontSize: u(9), color: "#7c3aed", whiteSpace: "pre", marginTop: u(3) }}>AUDIO  TO  MIDI</span>
+      <span className="flex flex-col items-start">
+        <span style={{ fontFamily: GEORGIA, fontWeight: 700, fontStyle: "italic", fontSize: u(29), color: "#2a2620", lineHeight: 1.1 }}>
+          MIDI Extract
+        </span>
+        <span style={{ fontFamily: VERDANA, fontWeight: 700, fontSize: u(8.5), color: "#5f574b", letterSpacing: "0.2em", marginTop: u(3) }}>
+          AUDIO TO MIDI
+        </span>
       </span>
     ),
   },

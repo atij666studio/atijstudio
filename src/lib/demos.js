@@ -31,7 +31,7 @@ export const previews = {
   "atinamatic-omni": { source: "riff", effects: [["amp", "Amp gain"]], knob: "Gain", ...guitar },
   "nmm-console": { source: "mix", effects: [["master", "Console strip"]], ...guitar },
   "nex-audio": { source: "riff", effects: [["match", "Matched tone"]], off: "Your tone", on: "Matched" },
-  "neural-pitch": { source: "hum", effects: [["midi", "Audio to MIDI"]], off: "Hummed input", on: "MIDI playback" },
+  "atinamatic-midi-extract": { source: "hum", effects: [["midi", "Audio to MIDI"]], off: "Hummed input", on: "MIDI playback" },
   arcsyn: { source: "synth", effects: [["capture", "Capture slot"]], off: "Slot off", on: "Slot on" },
   tonematic: { source: "mix", effects: [["master", "Mixed"]], off: "Raw tracks", on: "Mixed" },
   "one-knob-series": {
