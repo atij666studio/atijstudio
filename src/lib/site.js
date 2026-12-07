@@ -59,7 +59,7 @@ export const series = [
   {
     key: "fx",
     title: "FX",
-    description: "Amp sims, pedals, live rigs and mixing: plug-ins that shape your sound.",
+    description: "Amp sims, pedals and live rigs: plug-ins that shape your sound.",
   },
   {
     key: "instruments",
@@ -69,7 +69,7 @@ export const series = [
   {
     key: "tools",
     title: "Utilities / Tools",
-    description: "Apps that help you make music: audio to MIDI, tone matching, a DAW and more.",
+    description: "Apps and plug-ins that help you make music: audio to MIDI, mixing and mastering, tone matching, a DAW and more.",
   },
 ];
 
@@ -177,7 +177,7 @@ export const products = [
     slug: "nmm-console",
     builtOnNam: true,
     name: "NMM Console",
-    series: "fx",
+    series: "tools",
     tagline: "Neural mix & mastering console",
     description:
       "A mix and mastering strip built around NAM models: neural saturation and compression, a 5-band EQ, stereo width, and a true-peak limiter — load the built-in models or your own .nam files.",
