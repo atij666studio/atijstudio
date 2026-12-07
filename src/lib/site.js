@@ -222,8 +222,12 @@ export const products = [
     description:
       "Accurate pitch tracking with scale quantize, vibrato followed as pitch bend, in-key harmony, a beatbox-to-drums mode you can teach your own sounds, a built-in piano roll, and audio-file-to-MIDI conversion.",
     tags: ["Audio to MIDI", "Piano Roll", "Drum Mode"],
-    status: "coming-soon",
-    downloadUrl: null, // TODO: direct download link
+    status: "available",
+    version: "v1.1.1",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are published in this public repo.
+    releaseRepo: "atij666studio/AtiNAMatiC-NeuralPitch-Downloads",
     image: {
       src: "/screenshots/neural-pitch/main.webp",
       alt: "Neural Pitch with drum-sound teaching, piano roll and detection settings",

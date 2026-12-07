@@ -201,7 +201,7 @@ export const productDetails = {
           name: "macOS",
           steps: [
             "Download the Installer (`.pkg`).",
-            "If macOS won't open it, right-click it and choose Open (or go to System Settings › Privacy & Security and click Open Anyway).",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
             "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
             "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
           ],
@@ -467,7 +467,7 @@ export const productDetails = {
       },
       {
         title: "Audio file to MIDI",
-        description: "Convert a file, a whole folder, or a full song: it can split drums, bass, vocals, guitar, piano and more into separate takes.",
+        description: "Convert a file, a whole folder, or a full song: it can split drums, bass, vocals, guitar, piano and more into separate takes. New in beta: one model hears the whole mix and writes every instrument's take, several times faster.",
       },
       {
         title: "Built-in sounds",
@@ -489,10 +489,42 @@ export const productDetails = {
     gallery: [
       shot("neural-pitch", "main", 902, 748, "Drum mode: teach your sounds, then edit the result in the piano roll"),
     ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `AtiNAMatiC-NeuralPitch-1.1.1-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs, macOS 10.15 or newer.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the Linux archive and extract it.",
+            "In that folder, run `./install.sh`. It asks whether to install the app, VST3 and CLAP.",
+            "Start it with `A-NeuralPitch` or from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+          tip: "`./install.sh --all` installs everything, `--system` installs for all users, `--uninstall` removes it. Needs Ubuntu 22.04 / Debian 12 or newer.",
+        },
+      ],
+    },
     specs: [
       ["Type", "Audio-to-MIDI converter"],
-      ["Formats", "VST3 · CLAP · Standalone"],
-      ["Platforms", "Windows 10/11 (64-bit)"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS 10.15+ (Universal) · Linux x86_64"],
       ["Pitch range", "65 Hz – 1.5 kHz"],
       ["Timing", "Live (lowest latency) or Aligned (±5 ms with DAW delay compensation)"],
       ["Export", "MIDI per take, melody + drums, or all takes"],
@@ -552,7 +584,7 @@ export const productDetails = {
           name: "macOS",
           steps: [
             "Download the Installer (`.pkg`).",
-            "If macOS won't open it, right-click it and choose Open (or go to System Settings › Privacy & Security and click Open Anyway).",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
             "Click Customize and tick what you want: the app, VST3, AU.",
             "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
           ],
@@ -652,7 +684,7 @@ export const productDetails = {
           name: "macOS 10.15+",
           steps: [
             "Download the All plug-ins installer (`.pkg`).",
-            "If macOS won't open it, right-click it and choose Open (or go to System Settings › Privacy & Security and click Open Anyway).",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
             "Click Customize and tick the plug-ins and formats you want (VST3, AU, CLAP, LV2).",
             "Rescan plug-ins in your DAW. Logic and GarageBand use the AU versions.",
           ],
