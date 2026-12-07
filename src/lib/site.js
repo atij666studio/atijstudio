@@ -230,9 +230,9 @@ export const products = [
     releaseRepo: "atij666studio/AtiNAMatiC-MIDIExtract-Downloads",
     image: {
       src: "/screenshots/atinamatic-midi-extract/main.webp",
-      alt: "MIDI Extract with drum-sound teaching, piano roll and detection settings",
-      width: 902,
-      height: 748,
+      alt: "MIDI Extract with a song turned into MIDI: one take per instrument in the piano roll",
+      width: 900,
+      height: 720,
     },
   },
   {
