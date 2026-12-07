@@ -28,6 +28,18 @@ export default function PluginsPage() {
             </p>
             <p className="mt-3 text-sm font-medium text-accent-2">{site.distribution}</p>
           </HeroItem>
+          <HeroItem>
+            <nav aria-label="Categories" className="mt-8 flex flex-wrap gap-3">
+              {series
+                .filter((group) => products.some((p) => p.series === group.key))
+                .map((group) => (
+                  <a key={group.key} href={`#${group.key}`} className="tag transition-colors hover:text-foreground">
+                    {group.title}
+                    <span className="ml-2 text-muted">{products.filter((p) => p.series === group.key).length}</span>
+                  </a>
+                ))}
+            </nav>
+          </HeroItem>
         </HeroGroup>
       </section>
 

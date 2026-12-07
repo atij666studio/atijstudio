@@ -57,24 +57,19 @@ export const nav = [
 // `series` field; available products are listed first automatically.
 export const series = [
   {
-    key: "atinamatic",
-    title: "AtiNAMatiC Series",
-    description: "Amp modeling, live rigs, capture training, mixing and pitch tools built around neural captures.",
+    key: "fx",
+    title: "FX",
+    description: "Amp sims, pedals, live rigs and mixing: plug-ins that shape your sound.",
   },
   {
-    key: "one-knob",
-    title: "One Knob Series",
-    description: "One knob, one job. Focused plug-ins to place around your amp sim.",
+    key: "instruments",
+    title: "Instruments",
+    description: "Synths you play, with neural captures in their signal path.",
   },
   {
-    key: "nex",
-    title: "Nex Series",
-    description: "Instruments with neural captures in their signal path.",
-  },
-  {
-    key: "more",
-    title: "More from ATIJ STUDIO",
-    description: "A high-gain distortion and a full DAW.",
+    key: "tools",
+    title: "Utilities / Tools",
+    description: "Apps that help you make music: audio to MIDI, tone matching, a DAW and more.",
   },
 ];
 
@@ -83,7 +78,7 @@ export const products = [
     slug: "neural-stage",
     builtOnNam: true,
     name: "Neural Stage",
-    series: "atinamatic",
+    series: "fx",
     tagline: "Live guitar rig host built around NAM amp models",
     description:
       "Load up to four NAM captures and blend them live on an LCD blend screen, add a built-in dual-IR cab, run your VST3/CLAP/LV2/AU plugins around the amp in one or two parallel lanes, and play the night from a gig view with gapless scene switching.",
@@ -106,7 +101,7 @@ export const products = [
     slug: "soulcrusher",
     builtOnNam: true,
     name: "SoulCrusher",
-    series: "more",
+    series: "fx",
     version: "v2.9.0",
     tagline: "High-gain distortion processor + neural amp capture engine",
     description:
@@ -130,7 +125,7 @@ export const products = [
     slug: "atinamatic-tone",
     builtOnNam: true,
     name: "AtiNAMatiC Tone",
-    series: "atinamatic",
+    series: "fx",
     tagline: "NAM amp sim, multi-effects and plugin host on a 32-slot routing grid",
     // Shown as chips at the top of the product page.
     keyFeatures: [
@@ -164,7 +159,7 @@ export const products = [
     slug: "atinamatic-omni",
     builtOnNam: true,
     name: "AtiNAMatiC Omni",
-    series: "atinamatic",
+    series: "fx",
     tagline: "Amp captures with knobs that really turn — trainer and player",
     description:
       "Train one neural network on several settings of a knob, then turn that knob smoothly in your DAW instead of jumping between snapshots. Also plays regular NAM/A2, AIDA-X and GuitarML models.",
@@ -182,7 +177,7 @@ export const products = [
     slug: "nmm-console",
     builtOnNam: true,
     name: "NMM Console",
-    series: "atinamatic",
+    series: "fx",
     tagline: "Neural mix & mastering console",
     description:
       "A mix and mastering strip built around NAM models: neural saturation and compression, a 5-band EQ, stereo width, and a true-peak limiter — load the built-in models or your own .nam files.",
@@ -200,7 +195,7 @@ export const products = [
     slug: "nex-audio",
     builtOnNam: true,
     name: "Nex Audio",
-    series: "atinamatic",
+    series: "tools",
     tagline: "Reference-driven tone matching",
     description:
       "Load a reference track, let it analyze the sound, and get a suggested NAM capture and signal chain to get your guitar tone closer to the record.",
@@ -217,7 +212,7 @@ export const products = [
   {
     slug: "atinamatic-midi-extract",
     name: "AtiNAMatiC MIDI Extract",
-    series: "atinamatic",
+    series: "tools",
     tagline: "Audio to MIDI — sing, hum or beatbox it in",
     description:
       "Accurate pitch tracking with scale quantize, vibrato followed as pitch bend, in-key harmony, a beatbox-to-drums mode you can teach your own sounds, a built-in piano roll, and audio-file-to-MIDI conversion.",
@@ -239,7 +234,7 @@ export const products = [
     slug: "arcsyn",
     builtOnNam: true,
     name: "ArcSyn",
-    series: "nex",
+    series: "instruments",
     tagline: "Neural capture synthesizer",
     description:
       "A two-oscillator polyphonic synth with two neural capture slots that run real amps, pedals and outboard gear (NAM, AtiNAMatiC Omni, AIDA-X, GuitarML) inside the signal path — plus a mod matrix, arpeggiator, sequencer, effects and 302 factory presets.",
@@ -260,7 +255,7 @@ export const products = [
   {
     slug: "one-knob-series",
     name: "AtiNAMatiC — One Knob Series",
-    series: "one-knob",
+    series: "fx",
     tagline: "23 single-knob plug-ins: Boost, Dirt, Gate, Air, Tight and more",
     description:
       "A line of focused, single-purpose plugins — one knob, one job. Boost, saturation, gating, compression, low-end tightening, room and more, built to shape a tone fast without menu-diving.",
@@ -284,7 +279,7 @@ export const products = [
     slug: "tonematic",
     builtOnNam: true,
     name: "ToneMatic",
-    series: "more",
+    series: "tools",
     tagline: "A fast, lightweight native DAW",
     description:
       "A multitrack DAW built on Tracktion Engine for recording, editing, MIDI and mixing — light and quick, with a classic studio workflow that feels instantly familiar.",
