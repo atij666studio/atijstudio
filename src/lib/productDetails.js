@@ -527,7 +527,7 @@ export const productDetails = {
         {
           name: "Windows 10/11",
           steps: [
-            "Download and run `AtiNAMatiC-MIDIExtract-1.1.1-Setup.exe`.",
+            "Download and run `AtiNAMatiC-MIDIExtract-1.1.2-Setup.exe`.",
             "If you see \"Windows protected your PC\", click More info, then Run anyway.",
             "Tick what you want (the app, VST3, CLAP) and finish.",
             "Rescan plug-ins in your DAW.",

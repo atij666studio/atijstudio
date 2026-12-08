@@ -222,7 +222,7 @@ export const products = [
       "Accurate pitch tracking with scale quantize, vibrato followed as pitch bend, in-key harmony, a beatbox-to-drums mode you can teach your own sounds, a built-in piano roll, and audio-file-to-MIDI conversion.",
     tags: ["Audio to MIDI", "Piano Roll", "Drum Mode"],
     status: "available",
-    version: "v1.1.1",
+    version: "v1.1.2",
     price: "Free",
     downloadUrl: null,
     // Code repo is private; installers are published in this public repo.
@@ -230,8 +230,8 @@ export const products = [
     image: {
       src: "/screenshots/atinamatic-midi-extract/main.webp",
       alt: "MIDI Extract with a song turned into MIDI: one take per instrument in the piano roll",
-      width: 900,
-      height: 720,
+      width: 1100,
+      height: 800,
     },
   },
   {
