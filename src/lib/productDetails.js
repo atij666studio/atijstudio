@@ -389,7 +389,7 @@ export const productDetails = {
         {
           name: "Windows 10/11",
           steps: [
-            "Download and run `NMM-Console-1.0.0-Setup.exe`.",
+            "Download and run `NMM-Console-1.0.1-Setup.exe`.",
             "If you see \"Windows protected your PC\", click More info, then Run anyway.",
             "Tick what you want (the app, VST3, CLAP) and finish.",
             "Rescan plug-ins in your DAW.",
@@ -605,7 +605,7 @@ export const productDetails = {
         {
           name: "Windows 10/11",
           steps: [
-            "Download and run `AtiNAMatiC-MIDIExtract-1.1.2-Setup.exe`.",
+            "Download and run `AtiNAMatiC-MIDIExtract-1.1.3-Setup.exe`.",
             "If you see \"Windows protected your PC\", click More info, then Run anyway.",
             "Tick what you want (the app, VST3, CLAP) and finish.",
             "Rescan plug-ins in your DAW.",

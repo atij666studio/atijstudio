@@ -205,7 +205,7 @@ export const products = [
       "A mix and mastering strip built around NAM captures of outboard gear: neural saturation and compression, a 5-band EQ, stereo width and a true-peak limiter. Load your own .nam files or captures from TONE3000.",
     tags: ["Mixing", "Mastering", "NAM"],
     status: "available",
-    version: "v1.0.0",
+    version: "v1.0.1",
     price: "Free",
     downloadUrl: null,
     // Code repo is private; installers are published in this public repo.
@@ -244,7 +244,7 @@ export const products = [
       "Accurate pitch tracking with scale quantize, vibrato followed as pitch bend, in-key harmony, a beatbox-to-drums mode you can teach your own sounds, a built-in piano roll, and audio-file-to-MIDI conversion.",
     tags: ["Audio to MIDI", "Piano Roll", "Drum Mode"],
     status: "available",
-    version: "v1.1.2",
+    version: "v1.1.3",
     price: "Free",
     downloadUrl: null,
     // Code repo is private; installers are published in this public repo.
