@@ -520,7 +520,7 @@ export const productDetails = {
       },
     ],
     gallery: [
-      shot("atinamatic-midi-extract", "main", 900, 720, "A song turned into MIDI: one take per instrument, ready to edit in the piano roll"),
+      shot("atinamatic-midi-extract", "main", 1100, 800, "A song turned into MIDI: one take per instrument, ready to edit in the piano roll"),
     ],
     install: {
       platforms: [
