@@ -1,4 +1,4 @@
-import { Barlow, Barlow_Condensed, Mr_Dafoe } from "next/font/google";
+import { Barlow, Barlow_Condensed, Barlow_Semi_Condensed, Lora, Mr_Dafoe } from "next/font/google";
 import { asset } from "@/lib/site";
 
 // Each app's name as the app itself draws it: same typeface, weight, tracking
@@ -14,6 +14,8 @@ import { asset } from "@/lib/site";
 const barlow = Barlow({ subsets: ["latin"], weight: "700" });
 const barlowCondensed = Barlow_Condensed({ subsets: ["latin"], weight: ["500", "600", "700"] });
 const mrDafoe = Mr_Dafoe({ subsets: ["latin"], weight: "400" });
+const lora = Lora({ subsets: ["latin"], weight: "700", style: "italic" });
+const barlowSemi = Barlow_Semi_Condensed({ subsets: ["latin"], weight: "600" });
 
 const VERDANA = 'Verdana, Geneva, "DejaVu Sans", sans-serif';
 const GEORGIA = 'Georgia, "Times New Roman", serif';
@@ -107,6 +109,28 @@ const TITLES = {
         <span style={{ fontSize: u(28), color: "#f2a33a", letterSpacing: "0.12em", lineHeight: 1.1 }}>NEXAUDIO</span>
         <span style={{ fontSize: u(11.5), color: "#9a9790", letterSpacing: "0.06em", marginTop: u(3) }}>
           REFERENCE TONE MATCHER
+        </span>
+      </span>
+    ),
+  },
+  "model-memory": {
+    // Its faceplate: oxblood plate, Lora bold italic in cream, the four slanted stripes, Barlow tagline
+    scale: 1.2,
+    plate: { background: "#5b2324", boxShadow: `inset 0 ${u(-2)} 0 #7a3533`, padding: `${u(12)} ${u(26)}` },
+    content: (
+      <span className="flex flex-col items-start">
+        <span className="flex items-center" style={{ gap: u(12) }}>
+          <span className={lora.className} style={{ fontSize: u(28), color: "#f0e4c8", lineHeight: 1.1 }}>
+            Model Memory
+          </span>
+          <span className="flex" style={{ gap: u(3) }} aria-hidden="true">
+            {["#d8452b", "#ec8a2c", "#e0b03a", "#2e9c8f"].map((c) => (
+              <span key={c} style={{ width: u(7), height: u(26), background: c, transform: "skewX(-18deg)" }} />
+            ))}
+          </span>
+        </span>
+        <span className={barlowSemi.className} style={{ fontSize: u(9), color: "#c9a98a", letterSpacing: "0.22em", marginTop: u(4) }}>
+          STATEFUL HARDWARE MODELS
         </span>
       </span>
     ),

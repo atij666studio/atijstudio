@@ -15,7 +15,8 @@ import { Icon } from "@/components/Icons";
 const PLATFORMS = [
   { key: "Windows", title: "Windows (64-bit)", match: /windows|win64|win-?x64|\.exe$|\.msi$/i },
   { key: "macOS", title: "macOS (Apple Silicon + Intel)", match: /mac|osx|darwin|\.dmg$|\.pkg$/i },
-  { key: "Linux x86_64", title: "Linux x86_64", match: /^(?=.*linux)(?=.*(x86_64|amd64|x64)).*/i },
+  // any Linux file that isn't ARM (e.g. "App-1.0-Linux.zip"), and Debian packages ("app_1.0_amd64.deb")
+  { key: "Linux x86_64", title: "Linux x86_64", match: /^(?:(?=.*linux)(?!.*(?:arm64|aarch64)).*|.*_amd64\.deb)$/i },
   { key: "Linux ARM64", title: "Linux ARM64 (e.g. Raspberry Pi 5)", match: /^(?=.*linux)(?=.*(arm64|aarch64)).*/i },
   { key: "User manual", title: "User manual", match: /\.pdf$/i, docs: true },
 ];
@@ -23,7 +24,7 @@ const PLATFORMS = [
 // All-in-one installers (e.g. the ONE KNOB Series Setup.exe / .pkg / Linux
 // archive with install.sh) are shown first; when a group has many single
 // files (one per plug-in) they're folded under "Individual plug-ins".
-const isBundle = (name) => /setup\.exe$|installer\.pkg$|\.pkg$|\.tar\.gz$/i.test(name);
+const isBundle = (name) => /setup\.exe$|installer\.pkg$|\.pkg$|\.tar\.gz$|\.deb$/i.test(name);
 const FOLD_AFTER = 6;
 
 // "NeuralStage-v0.3.0-Linux-ARM64-AppImage.zip"  -> "AppImage"
@@ -32,17 +33,20 @@ function describe(name, platform) {
   if (/\.pdf$/i.test(name)) return "User manual (PDF)";
   if (/\.(exe|pkg)$/i.test(name) && isBundle(name)) return "Installer: tick what you want to install";
   if (/\.tar\.gz$/i.test(name)) return "Everything + install script (asks what to install)";
+  if (/\.deb$/i.test(name)) return "Debian / Ubuntu package (.deb)";
   platform = platform.split(" ")[0];
   const parts = name.replace(/\.(zip|exe|dmg|pkg|msi|appimage|tar\.gz|deb|rpm)$/i, "").split("-");
   const words = parts.filter((p) => !/^v?\d+(\.\d+)+$/i.test(p) && p.toLowerCase() !== platform.toLowerCase());
   const nice = { setup: "Installer", manual: "Manual install", standalone: "Standalone app", appimage: "AppImage" };
   const arch = /^(x64|x86_64|amd64|arm64|aarch64|universal)$/i;
   // drop the product prefix (first word) and the architecture, map the rest to friendly labels
-  return words
+  const label = words
     .slice(1)
     .filter((w) => !arch.test(w))
     .map((w) => nice[w.toLowerCase()] ?? w)
     .join(" · ");
+  // "App-1.0-Windows.zip": a portable copy of everything
+  return label || (/\.zip$/i.test(name) ? "Portable zip: everything, no installer" : "");
 }
 
 function FileList({ files, highlight = false, nested = false }) {

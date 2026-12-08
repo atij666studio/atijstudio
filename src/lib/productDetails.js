@@ -427,6 +427,84 @@ export const productDetails = {
     ],
   },
 
+  "model-memory": {
+    headline: "Hardware captures that remember what happened before.",
+    overview: [
+      "A normal capture of an amp or a compressor only knows the last few milliseconds of audio. Real gear also depends on history: a compressor that has been working hard releases more slowly, a tube stage shifts its bias after big hits, a power supply sags and recovers, and a circuit drifts as it warms up.",
+      "Model Memory is a model, a capture signal and a plugin built around that history. Each model has memory cells with their own learned attack and release times, from milliseconds to tens of seconds, and you can see them and play with them. Start with the demo models, or capture and train your own gear on your own computer.",
+    ],
+    highlights: [
+      {
+        title: "Memory you can see",
+        description: "The memory scope shows every cell live, fast to slow, labelled with its learned attack and release, plus the memory load over time.",
+      },
+      {
+        title: "Play with time",
+        description: "Depth, Time, Recovery and Thermal reshape the memory: from a plain static capture (Depth 0) to exaggerated sag and slow recovery.",
+      },
+      {
+        title: "Freeze, reset, preheat",
+        description: "Hold the current state, jump back to a cold start after long silence, or to the state after sustained heavy drive.",
+      },
+      {
+        title: "Train your own gear",
+        description: "The TRAIN page makes the capture signal, checks your recording and trains a model on your computer. Setup is one button (needs Python 3.10+).",
+      },
+      {
+        title: "Any session rate",
+        description: "Models play exactly right at 44.1, 48, 88.2 or 96 kHz; at rates other than 48 kHz the small extra latency is reported to your DAW.",
+      },
+      {
+        title: "Every format",
+        description: "VST3, CLAP, LV2 and a standalone app with ASIO on Windows; AU too on macOS.",
+      },
+    ],
+    gallery: [
+      shot("model-memory", "main", 1800, 1200, "A demo model playing: eight memory cells, fast to slow, and the memory load over time"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `ModelMemory-0.2.1-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2, demo models and trainer) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Debian / Ubuntu: download the `.deb` and install it (double-click, or `sudo apt install ./model-memory_0.2.1_amd64.deb`).",
+            "Other distributions: download the Linux zip, unzip it and run `./install.sh` (no root needed).",
+            "Start it from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+          tip: "`./install.sh --uninstall` removes the zip install; your models in ~/Documents/Model Memory are kept.",
+        },
+      ],
+      after: "Press LOAD and open one of the demo models (HistoryBox) to hear it straight away. To capture your own gear, open the TRAIN page and press SET UP TRAINER.",
+    },
+    specs: [
+      ["Type", "Stateful hardware model player and trainer"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · LV2 · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+      ["Models", "Model Memory .mmm files: the demo models, or your own gear trained on your computer"],
+      ["Memory", "Up to 32 cells per model, learned attack and release from milliseconds to tens of seconds"],
+      ["Trainer", "Python 3.10+, one-button setup, runs on your CPU"],
+    ],
+  },
+
   "nex-audio": {
     headline: "Hear a tone you love. Get close to it in minutes.",
     overview: [

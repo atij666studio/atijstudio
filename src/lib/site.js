@@ -257,6 +257,27 @@ export const products = [
     },
   },
   {
+    slug: "model-memory",
+    name: "Model Memory",
+    series: "tools",
+    tagline: "Stateful hardware models",
+    description:
+      "Captures of real gear that remember what happened before: a compressor that releases slower after hard work, a tube stage that shifts bias, a supply that sags and recovers. Play the demo models or train your own gear.",
+    tags: ["Hardware Modelling", "Capture", "Training"],
+    status: "available",
+    version: "v0.2.1",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/model-memory-releases",
+    image: {
+      src: "/screenshots/model-memory/main.webp",
+      alt: "Model Memory playing a demo model: eight memory cells with their attack and release times, and the memory load over time",
+      width: 1800,
+      height: 1200,
+    },
+  },
+  {
     slug: "arcsyn",
     builtOnNam: true,
     name: "ArcSyn",
