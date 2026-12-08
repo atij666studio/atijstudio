@@ -717,7 +717,8 @@ export const productDetails = {
     headline: "A fast, lightweight DAW with a classic studio workflow.",
     overview: [
       "ToneMatic is a native DAW for recording, editing, MIDI and mixing, built on the open-source Tracktion Engine. It aims to stay light and fast, with a classic studio workflow that feels instantly familiar.",
-      "It comes loaded: hundreds of built-in effects, the AtiNAMatiC amp player, a drum track with a step sequencer, and hosting for your own plugins.",
+      "It comes loaded: hundreds of built-in effects, a drummer and session players, mastering tools, and hosting for your own plugins. It's free and open source.",
+      "Why it exists: most of my apps exist because I wanted something that suits the way I work, so I built it. ToneMatic is one of them, a DAW made for my own needs first. Everything in it was built for me, but here it is, and I'm sharing it. If it suits you too, enjoy it.",
     ],
     highlights: [
       {
@@ -733,8 +734,8 @@ export const productDetails = {
         description: "Every Airwindows effect built in, plus bundled open-source plugins from Chowdhury DSP, Dexed, Dragonfly Reverb, IEM, LSP, Surge XT, x42 and ZAM.",
       },
       {
-        title: "AtiNAMatiC built in",
-        description: "Add a guitar amp track with the AtiNAMatiC player in one click.",
+        title: "Mastering",
+        description: "A Mastering Assistant that listens to your mix and builds a master, loudness targets, reference A/B, and click and clip repair.",
       },
       {
         title: "Songwriting tools",
@@ -756,7 +757,7 @@ export const productDetails = {
         title: "Built with",
         items: [
           { name: "Tracktion Engine", by: "Tracktion", use: "Audio engine", license: "GPLv3", url: "https://github.com/Tracktion/tracktion_engine" },
-          { name: "JUCE", by: "Raw Material Software", use: "Application framework", url: "https://juce.com" },
+          { name: "JUCE", by: "Raw Material Software", use: "Application framework", license: "AGPLv3", url: "https://juce.com" },
           { name: "Ableton Link", by: "Ableton", use: "Tempo sync with other apps and devices", license: "GPL", url: "https://github.com/Ableton/link" },
           { name: "Lua", by: "Lua.org, PUC-Rio", use: "Scripting", license: "MIT", url: "https://www.lua.org" },
           { name: "whisper.cpp", by: "the ggml authors", use: "Speech to text", license: "MIT", url: "https://github.com/ggml-org/whisper.cpp" },
@@ -789,7 +790,7 @@ export const productDetails = {
     specs: [
       ["Type", "Digital audio workstation (DAW)"],
       ["Engine", "Tracktion Engine"],
-      ["License", "Free software, GNU GPL v3"],
+      ["License", "Free and open source, GNU AGPL v3"],
       ["Plugin hosting", "VST3 · AU · LV2"],
       ["Built-in effects", "All Airwindows effects, plus bundled open-source plugins"],
       ["Export", "Mix or stems as WAV or AIFF"],

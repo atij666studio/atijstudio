@@ -277,15 +277,20 @@ export const products = [
   },
   {
     slug: "tonematic",
-    builtOnNam: true,
     name: "ToneMatic",
     series: "tools",
     tagline: "A fast, lightweight native DAW",
     description:
       "A multitrack DAW built on Tracktion Engine for recording, editing, MIDI and mixing — light and quick, with a classic studio workflow that feels instantly familiar.",
-    tags: ["DAW", "Recording", "MIDI"],
-    status: "coming-soon",
-    downloadUrl: null, // TODO: direct download link
+    tags: ["DAW", "Recording", "MIDI", "Open source"],
+    status: "available",
+    version: "v0.1.0",
+    price: "Free and open source",
+    downloadUrl: null,
+    // Download window lists the latest release (the Windows installer and the user guide).
+    releaseRepo: "atij666studio/ToneMatic",
+    // Open source: "Source code" button -> latest release (source zip is listed there).
+    sourceUrl: "https://github.com/atij666studio/ToneMatic/releases/latest",
     image: {
       src: "/screenshots/tonematic/mix.webp",
       alt: "ToneMatic mix window with channel strips, EQ, dynamics, sends and faders",
