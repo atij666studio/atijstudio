@@ -505,6 +505,306 @@ export const productDetails = {
     ],
   },
 
+  "time-architect": {
+    headline: "Edit how a sound evolves, not how it looks as a waveform.",
+    overview: [
+      "Time Architect splits a sound into four layers: attack, body, harmonics and noise. Then you edit how each layer develops within every note: leave the pick attack alone, make the upper harmonics die faster, stretch the low-mid body, and move the noise later. The note transitions stay where they were.",
+      "Each layer has its own lane, and you draw its gain curve over note time right there. The timeline restarts at every note, from detected onsets, MIDI, or a tempo grid that follows your DAW.",
+    ],
+    highlights: [
+      {
+        title: "Draw over note time",
+        description: "Each layer's curve runs from the start of every note. Drag to draw, shift-drag for a line, right-click for shapes like fade out, swell or late entry.",
+      },
+      {
+        title: "Decay and shift per layer",
+        description: "Make a layer ring twice as long or die twice as fast, per frequency, or move it later (or earlier, with look-ahead) in every note.",
+      },
+      {
+        title: "Four layers, your split",
+        description: "Set how much of an onset is attack, what counts as tonal or noise, and where body ends and harmonics begin.",
+      },
+      {
+        title: "Listen to any part",
+        description: "Solo a layer, or hear only what your edits change (Delta). One Amount knob scales every edit from 0 to 150 %.",
+      },
+      {
+        title: "Safe by default",
+        description: "A safety ceiling keeps the edits from adding more than they should; undo/redo, A/B and presets included.",
+      },
+      {
+        title: "Every format",
+        description: "VST3, CLAP, LV2 and a standalone app with ASIO on Windows; AU too on macOS.",
+      },
+    ],
+    gallery: [
+      shot("time-architect", "main", 1040, 808, "Time Architect on a guitar: four layer lanes (attack, body, harmonics, noise) with their drawn curves, and the layer knobs below"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `TimeArchitect-0.2.1-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Debian / Ubuntu: download the `.deb` and install it (double-click, or `sudo apt install ./time-architect_0.2.1_amd64.deb`).",
+            "Other distributions: download the Linux zip, unzip it and run `./install.sh` (no root needed).",
+            "Start it from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+        },
+      ],
+      after: "Open a factory preset (Guitar: Tame the fizz is a good start), play your track, then draw on a layer's lane.",
+    },
+    specs: [
+      ["Type", "Temporal component editor (attack / body / harmonics / noise)"],
+      ["Triggers", "Detected onsets, MIDI note-ons, both, or a tempo grid"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · LV2 · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+    ],
+  },
+
+  "interaction-engine": {
+    headline: "Two tracks, one physical system.",
+    overview: [
+      "Insert it on a bass and feed it the kick. The kick doesn't duck the bass: the two sounds are coupled the way two physical objects would be. The kick's impact rings the bass's own harmonics and bends them like a struck drum head, and both run through one shared nonlinear medium, or a captured one learned from real gear.",
+      "The bass can push back on the kick (Reciprocity), and you can listen to either side, both, or only the interaction itself. Play either track alone and it passes through untouched, bit for bit: every effect is a pure interaction between the two.",
+    ],
+    highlights: [
+      {
+        title: "Not a sidechain",
+        description: "The partner adds energy to the main track's own resonances, only where the two spectra touch, instead of a gain envelope.",
+      },
+      {
+        title: "Untouched when alone",
+        description: "Partner silent: the main track is unchanged. Coupling at 0: unchanged. Everything you hear comes from the two together.",
+      },
+      {
+        title: "Captured media",
+        description: "Run the interaction through a medium captured from real gear (a ShareBox capture is included).",
+      },
+      {
+        title: "Both directions",
+        description: "Reciprocity lets the main track push back; or link two instances so each hears the other.",
+      },
+      {
+        title: "Listen to the interaction",
+        description: "Main, partner, both, or Delta: only what the coupling adds.",
+      },
+      {
+        title: "Every format",
+        description: "VST3, CLAP, LV2 and a standalone app with ASIO on Windows; AU too on macOS.",
+      },
+    ],
+    gallery: [
+      shot("interaction-engine", "main", 980, 760, "Interaction Engine with a kick driving a bass: the two bodies' hits on the scope, and the coupling, sensitivity, decay and resonance knobs"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `InteractionEngine-0.3.1-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Debian / Ubuntu: download the `.deb` and install it (double-click, or `sudo apt install ./interaction-engine_0.3.1_amd64.deb`).",
+            "Other distributions: download the Linux zip, unzip it and run `./install.sh` (no root needed).",
+            "Start it from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+        },
+      ],
+      after: "Put it on the bass, route the kick to its sidechain input (SIDE), and start from the Kick > Bass: Bloom preset.",
+    },
+    specs: [
+      ["Type", "Coupled two-source processor"],
+      ["Partner", "Sidechain input, MIDI, or a linked instance"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · LV2 · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+    ],
+  },
+
+  "arrangement-reactive-processor": {
+    headline: "Effects that understand musical relationships.",
+    overview: [
+      "Put it on a rhythm-guitar bus and let it hear the kick, bass, vocal and lead. When the vocal enters, the guitar stops moving and spreads out. When the kick gets busy, the guitar's low end tightens. In a breakdown its sustain and harmonics bloom, and during a solo it steps back without getting quieter.",
+      "You write these relationships as rules, and the plugin runs them in real time, the same way every time. It's a programmable musical-interaction system, not an automatic mixing assistant or a sidechain ducker.",
+    ],
+    highlights: [
+      {
+        title: "Rules you can read",
+        description: "WHEN vocal presence ... GATE ... WIDTH +30 %, UNLESS lead plays. Eight rules, each with its own range, attack and release.",
+      },
+      {
+        title: "Hears the whole arrangement",
+        description: "Up to four sidechain tracks (or eight linked instances), this track itself, and the mix as a whole: fullness, energy, density, brightness.",
+      },
+      {
+        title: "Musical timing",
+        description: "Rules can follow a feature smoothly, gate on it, or wait for the next beat or bar line.",
+      },
+      {
+        title: "Eight behaviours",
+        description: "Width, motion, low end, tone, sustain, harmonics, depth and level, with Level Lock to keep the loudness the same.",
+      },
+      {
+        title: "See it happen",
+        description: "A timeline shows each track's features and every behaviour moving, so you know why the sound changed.",
+      },
+      {
+        title: "Every format",
+        description: "VST3, CLAP, LV2 and a standalone app with ASIO on Windows; AU too on macOS.",
+      },
+    ],
+    gallery: [
+      shot("arrangement-reactive-processor", "main", 1062, 837, "Arrangement-Reactive Processor on a rhythm guitar: the tracks it hears, the timeline of features, and eight rules that steer width, motion, low end and more"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `ArrangementReactive-0.1.0-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Debian / Ubuntu: download the `.deb` and install it (double-click, or `sudo apt install ./arrangement-reactive_0.1.0_amd64.deb`).",
+            "Other distributions: download the Linux zip, unzip it and run `./install.sh` (no root needed).",
+            "Start it from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+        },
+      ],
+      after: "Start from the Rhythm guitar: full song preset, route the kick, bass, vocal and lead to sidechains 1-4, and play the song.",
+    },
+    specs: [
+      ["Type", "Rule-based arrangement-reactive effect"],
+      ["Inputs", "Sidechains 1-4 or LINK 1-8, this track, and the mix"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · LV2 · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+    ],
+  },
+
+  "sonic-dna-transplant": {
+    headline: "Transfer how a sound behaves, not just how it sounds.",
+    overview: [
+      "Load a target (the sound you keep) and a donor (the behaviour you want). Each part of the donor's behaviour has its own control, and you transplant only the parts you choose. The target keeps its timing and its pitch.",
+      "It isn't convolution, EQ or blending. Each target hit is reshaped toward the donor hit with the closest intensity, so with a multi-velocity donor even how the decay changes with intensity carries over.",
+    ],
+    highlights: [
+      {
+        title: "Behaviour genes",
+        description: "Attack, body, decay and harmonic evolution, each with its own amount, plus the donor's noise, resonance and instability.",
+      },
+      {
+        title: "Longer tails when needed",
+        description: "Where the target's tail runs out, a longer one is synthesised to match the donor's decay.",
+      },
+      {
+        title: "Two donors",
+        description: "Blend the behaviour of a second donor, and keep versions to compare and drag into your DAW.",
+      },
+      {
+        title: "See the transfer",
+        description: "The DNA view compares target, donor and transplant: energy over time, tonal share and a hit-by-hit table.",
+      },
+      {
+        title: "Live mode",
+        description: "In the plugin, the transplant can follow the knobs as you listen.",
+      },
+      {
+        title: "Every format",
+        description: "VST3, CLAP, LV2 and a standalone app with ASIO on Windows; AU too on macOS.",
+      },
+    ],
+    gallery: [
+      shot("sonic-dna-transplant", "main", 1240, 800, "Sonic DNA Transplant with a target groove and a donor: the behaviour view comparing their energy over time, and the gene knobs"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `SonicDnaTransplant-0.1.1-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Debian / Ubuntu: download the `.deb` and install it (double-click, or `sudo apt install ./sonic-dna-transplant_0.1.1_amd64.deb`).",
+            "Other distributions: download the Linux zip, unzip it and run `./install.sh` (no root needed).",
+            "Start it from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+        },
+      ],
+      after: "Load a target and a donor (drums work best to start with), press TRANSPLANT, then turn the gene knobs.",
+    },
+    specs: [
+      ["Type", "Sound behaviour transfer"],
+      ["Input", "A target and one or two donors (audio files, or the track in your DAW)"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · LV2 · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+    ],
+  },
+
   "nex-audio": {
     headline: "Hear a tone you love. Get close to it in minutes.",
     overview: [

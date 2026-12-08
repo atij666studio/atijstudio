@@ -278,6 +278,90 @@ export const products = [
     },
   },
   {
+    slug: "time-architect",
+    name: "Time Architect",
+    series: "tools",
+    tagline: "Temporal component editor",
+    description:
+      "Edit how a sound evolves, not how it looks as a waveform. It splits every note into attack, body, harmonics and noise, and you draw how each layer develops over the note's time.",
+    tags: ["Transient Design", "Envelope", "Sound Design"],
+    status: "available",
+    version: "v0.2.1",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/time-architect-releases",
+    image: {
+      src: "/screenshots/time-architect/main.webp",
+      alt: "Time Architect on a guitar: four layer lanes (attack, body, harmonics, noise) with their drawn curves, and the layer knobs below",
+      width: 1040,
+      height: 808,
+    },
+  },
+  {
+    slug: "interaction-engine",
+    name: "Interaction Engine",
+    series: "tools",
+    tagline: "Coupled source physics",
+    description:
+      "Two tracks, one physical system. Feed it the kick on a bass: the kick doesn't duck the bass, it rings the bass's own harmonics like a struck drum head, through a shared nonlinear medium or one captured from real gear.",
+    tags: ["Sidechain", "Physical Modelling", "Mixing"],
+    status: "available",
+    version: "v0.3.1",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/interaction-engine-releases",
+    image: {
+      src: "/screenshots/interaction-engine/main.webp",
+      alt: "Interaction Engine with a kick driving a bass: the two bodies' hits on the scope, and the coupling, sensitivity, decay and resonance knobs",
+      width: 980,
+      height: 760,
+    },
+  },
+  {
+    slug: "arrangement-reactive-processor",
+    name: "Arrangement-Reactive Processor",
+    series: "tools",
+    tagline: "Effects that follow the arrangement",
+    description:
+      "An effect whose behaviour depends on the arrangement, not just its input. On a rhythm guitar it hears the kick, bass, vocal and lead: when the vocal enters the guitar spreads out, in a breakdown it blooms, during a solo it steps back.",
+    tags: ["Mixing", "Sidechain", "Rules"],
+    status: "available",
+    version: "v0.1.0",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/arrangement-reactive-processor-releases",
+    image: {
+      src: "/screenshots/arrangement-reactive-processor/main.webp",
+      alt: "Arrangement-Reactive Processor on a rhythm guitar: the tracks it hears, the timeline of features, and eight rules that steer width, motion, low end and more",
+      width: 1062,
+      height: 837,
+    },
+  },
+  {
+    slug: "sonic-dna-transplant",
+    name: "Sonic DNA Transplant",
+    series: "tools",
+    tagline: "Sound behaviour transfer",
+    description:
+      "Transfer how a sound behaves, not just how it sounds. Load a target and a donor, then transplant only the parts of the donor's behaviour you choose: its attack, body, decay, harmonic evolution, noise, resonance or instability.",
+    tags: ["Sound Design", "Drums", "Transfer"],
+    status: "available",
+    version: "v0.1.1",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/sonic-dna-transplant-releases",
+    image: {
+      src: "/screenshots/sonic-dna-transplant/main.webp",
+      alt: "Sonic DNA Transplant with a target groove and a donor: the behaviour view comparing their energy over time, and the gene knobs",
+      width: 1240,
+      height: 800,
+    },
+  },
+  {
     slug: "arcsyn",
     builtOnNam: true,
     name: "ArcSyn",
