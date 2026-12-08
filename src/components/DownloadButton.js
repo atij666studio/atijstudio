@@ -119,12 +119,17 @@ export default function DownloadButton({ product, className = "btn-primary" }) {
       });
       if (!res.ok) throw new Error(`GitHub returned ${res.status}`);
       const release = await res.json();
+      // A product can rename a group (product.downloadTitles: { macOS: "..." }) or
+      // label its files (product.downloadLabels: [["text in the name", "label"], ...]).
+      const labelFor = (name, platform) =>
+        product.downloadLabels?.find(([part]) => name.toLowerCase().includes(part.toLowerCase()))?.[1] ??
+        describe(name, platform);
       const groups = PLATFORMS.map((p) => ({
         platform: p.key,
-        title: p.title,
+        title: product.downloadTitles?.[p.key] ?? p.title,
         files: (release.assets ?? [])
           .filter((a) => p.match.test(a.name))
-          .map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, label: describe(a.name, p.key) })),
+          .map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, label: labelFor(a.name, p.key) })),
       })).filter((g) => g.files.length);
       setState({ status: "ready", version: release.tag_name, date: release.published_at, groups });
     } catch {

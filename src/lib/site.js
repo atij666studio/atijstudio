@@ -331,11 +331,17 @@ export const products = [
       "A multitrack DAW built on Tracktion Engine for recording, editing, MIDI and mixing — light and quick, with a classic studio workflow that feels instantly familiar.",
     tags: ["DAW", "Recording", "MIDI", "Open source"],
     status: "available",
-    version: "v0.1.0",
+    version: "v0.1.1",
     price: "Free and open source",
     downloadUrl: null,
-    // Download window lists the latest release (the Windows installer and the user guide).
+    // Download window lists the latest release: the Windows installer and the
+    // early macOS (Apple Silicon) and Linux builds.
     releaseRepo: "atij666studio/ToneMatic",
+    downloadTitles: { macOS: "macOS (Apple Silicon)" },
+    downloadLabels: [
+      ["macos", "Early build: unzip, move to Applications, then right-click > Open"],
+      ["linux", "Early build: unpack and run ToneMatic/Tonematic"],
+    ],
     // Open source: "Source code" button -> latest release (source zip is listed there).
     sourceUrl: "https://github.com/atij666studio/ToneMatic/releases/latest",
     image: {
