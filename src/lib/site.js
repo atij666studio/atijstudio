@@ -180,15 +180,19 @@ export const products = [
     series: "tools",
     tagline: "Neural mix & mastering console",
     description:
-      "A mix and mastering strip built around NAM models: neural saturation and compression, a 5-band EQ, stereo width, and a true-peak limiter — load the built-in models or your own .nam files.",
+      "A mix and mastering strip built around NAM captures of outboard gear: neural saturation and compression, a 5-band EQ, stereo width and a true-peak limiter. Load your own .nam files or captures from TONE3000.",
     tags: ["Mixing", "Mastering", "NAM"],
-    status: "coming-soon",
-    downloadUrl: null, // TODO: direct download link
+    status: "available",
+    version: "v1.0.0",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are published in this public repo.
+    releaseRepo: "atij666studio/NMM-Console-Downloads",
     image: {
       src: "/screenshots/nmm-console/main.webp",
       alt: "NMM Console on a playing mix: saturation, compressor, 5-band EQ, master limiter and loudness meters",
-      width: 1121,
-      height: 442,
+      width: 1160,
+      height: 480,
     },
   },
   {

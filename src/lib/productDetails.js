@@ -353,7 +353,7 @@ export const productDetails = {
     headline: "Neural saturation and compression for your mix bus.",
     overview: [
       "NMM Console is a mix and mastering strip built around neural captures of real outboard gear. Saturation and compression come from NAM models, followed by a 5-band EQ, stereo width and a 4× oversampled true-peak limiter.",
-      "Use the built-in models or load your own .nam files, and browse outboard captures from TONE3000 without leaving the plugin.",
+      "It comes without models: load your own .nam captures, or sign in to TONE3000 from the header and load outboard captures from there without leaving the plugin.",
     ],
     highlights: [
       {
@@ -362,7 +362,7 @@ export const productDetails = {
       },
       {
         title: "Two NAM slots",
-        description: "Built-in models or any .nam file, with Drive, Level and Mix, click-free bypass and phase-aligned dry/wet.",
+        description: "Any .nam capture (A1 or A2), with Drive, Level and Mix, click-free bypass and phase-aligned dry/wet.",
       },
       {
         title: "True-peak limiter",
@@ -378,17 +378,50 @@ export const productDetails = {
       },
       {
         title: "TONE3000 browser",
-        description: "Browse trending and latest outboard captures and load one into either slot to hear it. Your password never touches the plugin.",
+        description: "Browse trending and latest outboard captures and load one into either slot. You sign in in your browser, so your password never touches the plugin.",
       },
     ],
     gallery: [
-      shot("nmm-console", "main", 1121, 442, "Saturation, compressor, 5-band EQ and master limiter, with live loudness metering"),
+      shot("nmm-console", "main", 1160, 480, "Saturation, compressor, 5-band EQ and master limiter, with live loudness metering"),
     ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `NMM-Console-1.0.0-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs, macOS 10.15 or newer.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the Linux archive and extract it.",
+            "In that folder, run `./install.sh`. It asks whether to install the app, VST3 and CLAP.",
+            "Start it with `nmm-console` or from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+          tip: "`./install.sh --all` installs everything, `--system` installs for all users, `--uninstall` removes it. Needs Ubuntu 22.04 / Debian 12 or newer.",
+        },
+      ],
+      after: "NMM Console comes without models. Load your own .nam files, or click TONE3000 in its header to sign in and load outboard captures.",
+    },
     specs: [
       ["Type", "Mix and mastering processor"],
-      ["Formats", "VST3 · AU · Standalone"],
-      ["Platforms", "Windows · macOS"],
-      ["Models", "Built-in models or your own .nam files (A1 and A2)"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS 10.15+ (Universal) · Linux x86_64"],
+      ["Models", "Your own .nam files or TONE3000 captures (A1 and A2)"],
       ["Metering", "Peak, gain reduction, EBU R128 loudness (LUFS)"],
       ["Presets", "User presets and A/B compare"],
     ],
