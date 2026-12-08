@@ -112,19 +112,19 @@ const TITLES = {
     ),
   },
   "nmm-console": {
-    // The ATIJ TOOLS faceplate: walnut sides, stone plate, Georgia bold italic, brass rule
+    // Its faceplate: walnut sides, dark charcoal-blue anodised plate, Georgia bold italic in cream, brass rule
     scale: 1.2,
     plate: {
-      background: "#dcdad3",
+      background: "linear-gradient(180deg, #384047 0%, #2d3439 100%)",
       boxShadow: `inset ${u(6)} 0 0 #6b3a1f, inset ${u(-6)} 0 0 #6b3a1f, inset 0 ${u(-2)} 0 #c28a1c`,
       padding: `${u(12)} ${u(28)}`,
     },
     content: (
       <span className="flex flex-col items-start">
-        <span style={{ fontFamily: GEORGIA, fontWeight: 700, fontStyle: "italic", fontSize: u(29), color: "#2a2620", lineHeight: 1.1 }}>
+        <span style={{ fontFamily: GEORGIA, fontWeight: 700, fontStyle: "italic", fontSize: u(29), color: "#eee6d3", lineHeight: 1.1 }}>
           NMM Console
         </span>
-        <span style={{ fontFamily: VERDANA, fontWeight: 700, fontSize: u(8.5), color: "#5f574b", letterSpacing: "0.2em", marginTop: u(3) }}>
+        <span style={{ fontFamily: VERDANA, fontWeight: 700, fontSize: u(8.5), color: "#b4ab98", letterSpacing: "0.2em", marginTop: u(3) }}>
           NEURAL MIX &amp; MASTERING
         </span>
       </span>
