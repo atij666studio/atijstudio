@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { makePair } from "@/lib/demoDsp";
-import { previews, recordings } from "@/lib/demos";
+import PresetPreview from "@/components/PresetPreview";
+import { presetSlugs, previews, recordings } from "@/lib/demos";
 import { asset } from "@/lib/site";
 
 // Only one preview on the page plays at a time: starting one stops the other.
@@ -57,6 +58,11 @@ function Chooser({ label, items, selected, onPick }) {
 // breakup, high gain...) with several takes each; without, it plays a
 // simulation generated in the browser.
 export default function SoundPreview({ slug, name }) {
+  if (presetSlugs.includes(slug)) return <PresetPreview slug={slug} name={name} />;
+  return <BypassPreview slug={slug} name={name} />;
+}
+
+function BypassPreview({ slug, name }) {
   const config = previews[slug];
   const tones = recordings[slug];
   const [playing, setPlaying] = useState(false);

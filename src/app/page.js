@@ -21,7 +21,7 @@ export default function Home() {
         <div className="shell grid items-center gap-10 py-20 md:py-28 lg:grid-cols-[1.15fr_0.85fr]">
         <HeroGroup className="flex flex-col items-start gap-6">
           <HeroItem>
-            <span className="eyebrow">Free plugins &amp; apps, made by one player</span>
+            <span className="eyebrow">Free audio software &amp; plugins</span>
           </HeroItem>
           <HeroItem>
             <h1 className="max-w-3xl font-display text-5xl leading-tight text-balance sm:text-6xl md:text-7xl">

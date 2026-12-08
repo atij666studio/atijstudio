@@ -7,7 +7,7 @@ export const site = {
   shortName: "ATIJ",
   tagline: "Free plugins and apps for guitarists and producers.",
   description:
-    "Free audio software from one independent developer: amp sims and pedals, a live rig host, mixing and mastering tools, audio to MIDI, a synth and a DAW. No account, no sign-up.",
+    "Free audio software: amp sims and pedals, a live rig host, mixing and mastering tools, audio to MIDI, a synth and a DAW. No account, no sign-up.",
   url: "https://atij666studio.github.io/atijstudio", // change if you add a custom domain later (and clear basePath in next.config.mjs)
   email: "atij666studio@gmail.com",
   social: {

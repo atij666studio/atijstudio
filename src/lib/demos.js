@@ -20,15 +20,25 @@
 // page says so.
 export const recordings = {};
 
+// PRESET PREVIEWS: the guitar plugins (Neural Stage, AtiNAMatiC Tone,
+// AtiNAMatiC Omni, SoulCrusher) don't get the on/bypass player. Instead their
+// page lists recordings of their presets, one player each. Put the files in
+// public/audio/<slug>/ and list them here, for example:
+//
+//   "neural-stage": [
+//     { name: "Glassy Clean", src: "/audio/neural-stage/glassy-clean.mp3" },
+//     { name: "Plexi Crunch", src: "/audio/neural-stage/plexi-crunch.mp3", note: "Bridge pickup" },
+//   ],
+//
+// A product listed here with no files yet shows no sound section at all.
+export const presetSlugs = ["neural-stage", "atinamatic-tone", "atinamatic-omni", "soulcrusher"];
+export const presets = {};
+
 const guitar = { off: "Bypassed", on: "Plugin on" };
 
 // source: what is played. effects: simulations to choose from. off / on: the
 // footswitch labels. keepLevels: don't loudness-match real recordings.
 export const previews = {
-  "neural-stage": { source: "riff", effects: [["amp", "Crunch amp + cab"]], ...guitar },
-  "atinamatic-tone": { source: "riff", effects: [["rig", "Amp, delay and reverb"]], ...guitar },
-  soulcrusher: { source: "chug", effects: [["crush", "High gain"]], ...guitar },
-  "atinamatic-omni": { source: "riff", effects: [["amp", "Amp gain"]], knob: "Gain", ...guitar },
   "nmm-console": { source: "mix", effects: [["master", "Console strip"]], ...guitar },
   "nex-audio": { source: "riff", effects: [["match", "Matched tone"]], off: "Your tone", on: "Matched" },
   "atinamatic-midi-extract": { source: "hum", effects: [["midi", "Audio to MIDI"]], off: "Hummed input", on: "MIDI playback" },
