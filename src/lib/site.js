@@ -34,12 +34,8 @@ export function asset(path) {
   return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}${path}`;
 }
 
-export const nav = [
-  { href: "/", label: "Home" },
-  { href: "/plugins", label: "Plugins" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
-];
+// Navbar: Home, one tab per category (see `series` below), About, Contact.
+// Defined after `series` so the category tabs follow it.
 
 // Every plugin/product across the studio. `status` drives the badge shown
 // on the /plugins and home pages:
@@ -53,25 +49,51 @@ export const nav = [
 // the latest GitHub Release's files, or paste a single direct link into `downloadUrl`;
 // either way there's no sign-up or email step. Then change
 // `status` to "available".
-// Sections of the Plugins page, in display order. Add a product to one with its
+// Product categories, in display order. Each has its own page and navbar tab (`href`, `nav`),
+// and is also a section of the all-products /plugins page. Add a product to one with its
 // `series` field; available products are listed first automatically.
 export const series = [
   {
     key: "fx",
+    href: "/fx",
+    nav: "FX",
     title: "FX",
     description: "Amp sims, pedals and live rigs: plug-ins that shape your sound.",
   },
   {
     key: "instruments",
+    href: "/instruments",
+    nav: "Instruments",
     title: "Instruments",
     description: "Synths you play, with neural captures in their signal path.",
   },
   {
     key: "tools",
-    title: "Utilities / Tools",
-    description: "Apps and plug-ins that help you make music: audio to MIDI, mixing and mastering, tone matching, a DAW and more.",
+    href: "/utility",
+    nav: "Utility",
+    title: "Utility",
+    description: "Apps and plug-ins that help you make music: audio to MIDI, mixing and mastering, tone matching and more.",
+  },
+  {
+    key: "daw",
+    href: "/daw",
+    nav: "DAW",
+    title: "DAW",
+    description: "A full studio to record, edit and mix in.",
   },
 ];
+
+export const nav = [
+  { href: "/", label: "Home" },
+  ...series.map((group) => ({ href: group.href, label: group.nav, series: group.key })),
+  { href: "/about", label: "About" },
+  { href: "/contact", label: "Contact" },
+];
+
+/** The category a product belongs to (from its `series`). */
+export function seriesOf(product) {
+  return series.find((group) => group.key === product.series);
+}
 
 export const products = [
   {
@@ -282,7 +304,7 @@ export const products = [
   {
     slug: "tonematic",
     name: "ToneMatic",
-    series: "tools",
+    series: "daw",
     tagline: "A fast, lightweight native DAW",
     description:
       "A multitrack DAW built on Tracktion Engine for recording, editing, MIDI and mixing — light and quick, with a classic studio workflow that feels instantly familiar.",

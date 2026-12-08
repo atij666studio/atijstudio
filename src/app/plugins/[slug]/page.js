@@ -10,7 +10,7 @@ import { Icon } from "@/components/Icons";
 import { HeroGroup, HeroItem, Reveal } from "@/components/motion/Reveal";
 import { Changelog, Credits, GallerySection, Highlights, Install, Overview, Specs } from "@/components/ProductSections";
 import { productDetails } from "@/lib/productDetails";
-import { asset, feedbackUrl, products, site } from "@/lib/site";
+import { asset, feedbackUrl, products, seriesOf, site } from "@/lib/site";
 
 // One page per product at /plugins/<slug>/. SoulCrusher has its own
 // hand-made page (src/app/plugins/soulcrusher), so it's left out here.
@@ -96,8 +96,8 @@ export default async function ProductPage({ params }) {
                 <Icon name="chat" className="h-4 w-4" /> Feedback &amp; bugs
               </a>
             )}
-            <Link href="/plugins" className="btn-secondary">
-              All plugins
+            <Link href={seriesOf(product)?.href ?? "/plugins"} className="btn-secondary">
+              More {seriesOf(product)?.title ?? "apps"}
             </Link>
           </HeroItem>
           {product.statusNote && !available && (
@@ -165,8 +165,8 @@ export default async function ProductPage({ params }) {
                 )}
               </>
             ) : null}
-            <Link href="/plugins" className="btn-secondary">
-              See all plugins
+            <Link href={seriesOf(product)?.href ?? "/plugins"} className="btn-secondary">
+              More {seriesOf(product)?.title ?? "apps"}
             </Link>
           </div>
         </Reveal>

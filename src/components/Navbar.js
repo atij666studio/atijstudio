@@ -6,7 +6,16 @@ import { usePathname } from "next/navigation";
 import Logo from "./Logo";
 import { Icon } from "./Icons";
 import SupportButton from "./SupportButton";
-import { nav } from "@/lib/site";
+import { nav, products } from "@/lib/site";
+
+// The tab to light up: the page itself, or on a product page, its category's tab.
+function isActive(item, pathname) {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  if (path === item.href) return true;
+  if (!item.series || !path.startsWith("/plugins/")) return false;
+  const product = products.find((p) => `/plugins/${p.slug}` === path);
+  return product?.series === item.series;
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -33,9 +42,9 @@ export default function Navbar() {
       >
         <Logo />
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-5 md:flex lg:gap-7">
           {nav.map((item) => {
-            const active = pathname === item.href;
+            const active = isActive(item, pathname);
             return (
               <Link
                 key={item.href}
@@ -73,7 +82,9 @@ export default function Navbar() {
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="rounded-lg px-3 py-2.5 text-sm text-muted hover:bg-surface hover:text-foreground"
+                className={`rounded-lg px-3 py-2.5 text-sm hover:bg-surface hover:text-foreground ${
+                  isActive(item, pathname) ? "text-foreground" : "text-muted"
+                }`}
               >
                 {item.label}
               </Link>
