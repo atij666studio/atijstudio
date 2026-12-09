@@ -362,6 +362,48 @@ export const products = [
     },
   },
   {
+    slug: "sound-atlas",
+    name: "Sound Atlas",
+    series: "tools",
+    tagline: "Sample intelligence (beta)",
+    description:
+      "Your sample library, understood musically. Search your own samples in plain words, hear loops in your song's tempo and key, see what fits, plan arrangements and learn the notes. It never changes, moves or renames your files.",
+    tags: ["Sample Manager", "Search", "Beta"],
+    status: "available",
+    version: "v0.3.0-beta",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/sound-atlas-releases",
+    image: {
+      src: "/screenshots/sound-atlas/main.webp",
+      alt: "Sound Atlas searching a sample library in plain words, each result showing why it matched",
+      width: 1280,
+      height: 720,
+    },
+  },
+  {
+    slug: "performance-graft",
+    name: "Performance Graft",
+    series: "tools",
+    tagline: "Performance feel transfer",
+    description:
+      "Transfer the feel of one guitar take onto another. Keep the take with the right notes and sound, and give it the timing, dynamics, attack, vibrato and palm-mute character of your most expressive take.",
+    tags: ["Guitar", "Editing", "ARA"],
+    status: "available",
+    version: "v0.10.2",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are built and published in this public repo.
+    releaseRepo: "atij666studio/performance-graft-releases",
+    image: {
+      src: "/screenshots/performance-graft/main.webp",
+      alt: "Performance Graft with two guitar takes: the grafted result's spectrum, the timing and level changes per note, and the transfer knobs",
+      width: 1240,
+      height: 800,
+    },
+  },
+  {
     slug: "arcsyn",
     builtOnNam: true,
     name: "ArcSyn",

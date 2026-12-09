@@ -805,6 +805,153 @@ export const productDetails = {
     ],
   },
 
+  "sound-atlas": {
+    headline: "You have thousands of samples. You use the same fifty.",
+    overview: [
+      "Sound Atlas listens to the samples you already own and organises them the way a musician thinks: by key, tempo, type, instrument and character. Point it at your sample folders, on your laptop, an external drive or a whole NAS, and it builds a map of your library.",
+      "Then it helps you find the right sound, hear it in your song, and get it into your DAW. It only reads your files: it never changes, moves or renames them, and everything it learns stays in one library file on your computer. This is a beta: it works on large real libraries, but it's still being tested.",
+    ],
+    highlights: [
+      {
+        title: "Search like you talk",
+        description: "Type “dark D minor guitar loops around 120 BPM” or “punchy kick one shots”. Relative keys and half or double time count, and every result says why it matched.",
+      },
+      {
+        title: "Hear it in your song",
+        description: "Set your project's tempo and key once: loops play time-stretched to your tempo and pitched sounds move into your key. In your DAW, the plugin follows the project tempo.",
+      },
+      {
+        title: "See what fits, and why",
+        description: "Pick a sound and the compatibility map puts the best partners around it, with the reasons: key, tempo, frequency space and groove.",
+      },
+      {
+        title: "From idea to arrangement",
+        description: "One sound per role, two alternatives for each, then an arrangement plan with sections and an energy curve. Export stems, MIDI, markers, a Reaper project or a DAWproject file.",
+      },
+      {
+        title: "See, hear and play the notes",
+        description: "A piano roll with the chords named as they play, and a floating piano: slow it to 10 %, hear it on a piano, then play it yourself with feedback.",
+      },
+      {
+        title: "Built for big libraries",
+        description: "Hundreds of thousands of samples on a NAS: parallel scanning, rescans that read only what changed, instant previews, duplicates found and binned safely.",
+      },
+    ],
+    gallery: [
+      shot("sound-atlas", "main", 1280, 720, "Search in plain words: every result says why it matched"),
+      shot("sound-atlas", "compatibility", 1280, 720, "The compatibility map: the best partners around a sound, with the reasons"),
+      shot("sound-atlas", "blueprint", 1280, 720, "From idea to arrangement: sections, an energy curve and export to your DAW"),
+      shot("sound-atlas", "floating-piano", 1280, 720, "The floating piano: watch the notes fall onto the keys, then play them yourself"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `SoundAtlas-0.3.0-beta-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2, the manual) and finish.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Debian / Ubuntu: download the `.deb` and install it (double-click, or `sudo apt install ./soundatlas_0.3.0_amd64.deb`).",
+            "Other distributions: download the Linux zip, unzip it and run `./install.sh` (no root needed).",
+          ],
+        },
+      ],
+      after: "Start the app, follow the welcome tour, add a folder of samples, and try a search like “dark loops around 90 BPM”.",
+    },
+    specs: [
+      ["Type", "Sample library manager and search (app + plugin, one shared library)"],
+      ["Formats", "Standalone app · VST3 · AU (macOS) · CLAP · LV2"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+      ["Your files", "Read only: never changed, moved or renamed"],
+    ],
+  },
+
+  "performance-graft": {
+    headline: "Keep the right notes. Give them the feel of your best take.",
+    overview: [
+      "You have one take with the right notes and a good sound, but it's stiff, and another that has the feel but also the mistakes. Performance Graft transfers the feel of the expressive take (the source) onto the take you keep (the target): its timing, dynamics, attack, vibrato and palm-mute character. The target keeps its notes and its tone.",
+      "Each part of the feel has its own knob, so you choose how much of it carries over. With LIVE on, the result follows the knobs as you listen; keep the ones you like as versions and drag the result onto a track as a normal clip.",
+    ],
+    highlights: [
+      {
+        title: "Five parts of the feel",
+        description: "Timing (note placement), dynamics (loudness contour), attack (pick strength), vibrato (depth and speed) and palm mute (decay and darkness), each from 0 to 100 %.",
+      },
+      {
+        title: "Note for note, or groove",
+        description: "Match the source note by note, or carry over only its groove when the two takes don't play the same notes.",
+      },
+      {
+        title: "See every note",
+        description: "The graft view shows the result's spectrum, how far each note moved in time and level, and how many notes were matched.",
+      },
+      {
+        title: "Takes from your DAW",
+        description: "Capture takes as you play, import files, or, in DAWs with ARA (VST3 and AU), use the clips already on your tracks.",
+      },
+      {
+        title: "Versions and drag to track",
+        description: "Keep versions to compare, then drag the result onto a track. It's the same audio you hear in the plugin.",
+      },
+      {
+        title: "Every format",
+        description: "VST3 (with ARA), AU (with ARA, macOS), CLAP, LV2 and a standalone app with ASIO on Windows.",
+      },
+    ],
+    gallery: [
+      shot("performance-graft", "main", 1240, 800, "Two takes grafted: the result's spectrum, the timing and level changes per note, and the transfer knobs"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `PerformanceGraft-0.10.2-Windows-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app and the plug-in formats) and finish. The engine is installed once and shared by every format.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the macOS zip and unzip it.",
+            "Double-click `install.command`: it copies the plug-ins and the app, and lets macOS open them.",
+            "Rescan plug-ins in your DAW. Logic uses the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the Linux archive, extract it and run `./install.sh`.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+      ],
+      after: "Load two takes of the same part: the stiff one as TARGET, the expressive one as SOURCE. Press GRAFT, then turn the knobs.",
+    },
+    specs: [
+      ["Type", "Performance feel transfer for guitar takes"],
+      ["Formats", "VST3 (ARA) · AU (ARA, macOS) · CLAP · LV2 · Standalone"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+    ],
+  },
+
   "nex-audio": {
     headline: "Hear a tone you love. Get close to it in minutes.",
     overview: [
