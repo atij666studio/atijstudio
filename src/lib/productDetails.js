@@ -343,8 +343,8 @@ export const productDetails = {
     specs: [
       ["Type", "Amp-capture trainer and player (the knob is part of the model)"],
       ["App", "Standalone app with Player, Quick Start, Capture, Trainer, Organizer and TONE3000"],
-      ["Plugin", "VST3 · Standalone"],
-      ["Platform", "Windows 10/11 x64"],
+      ["Plugin", "VST3 · LV2 · AU (macOS) · Standalone"],
+      ["Platform", "Windows 10/11 x64 · macOS 11+ (Apple Silicon and Intel) · Linux x64"],
       ["Plays", "Omni models (.pnam.json) · NAM (A1/A2) · AIDA-X · GuitarML"],
     ],
   },

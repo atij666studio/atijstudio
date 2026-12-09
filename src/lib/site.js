@@ -186,8 +186,11 @@ export const products = [
     description:
       "Train one neural network on several settings of a knob, then turn that knob smoothly in your DAW instead of jumping between snapshots. Also plays regular NAM/A2, AIDA-X and GuitarML models.",
     tags: ["Omni models", "Trainer", "Player"],
-    status: "coming-soon",
-    downloadUrl: null, // TODO: direct download link
+    status: "available",
+    version: "v1.0.0",
+    price: "Free",
+    downloadUrl: null,
+    releaseRepo: "atij666studio/AtiNAMatiC-Omni-Downloads", // public, installers only (code repo is private)
     image: {
       src: "/screenshots/atinamatic-omni/main.webp",
       alt: "AtiNAMatiC Omni trainer and player with its colourful amp head and 4x12 cabinet",
