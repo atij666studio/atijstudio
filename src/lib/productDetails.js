@@ -370,7 +370,7 @@ export const productDetails = {
       },
       {
         title: "Plays every capture",
-        description: "NAM (including A2), AtiNAMatiC Omni models with their knobs, GuitarML and AIDA-X. Two amps can be blended with A / B Mix.",
+        description: "NAM (including A2), GuitarML and AIDA-X, with the knobs of conditioned GuitarML / AIDA-X captures. Two amps can be blended with A / B Mix.",
       },
       {
         title: "Same volume, no clicks",
@@ -380,9 +380,13 @@ export const productDetails = {
         title: "Undo and favourites",
         description: "32 steps of undo and redo, and favourites that save the whole sound for later.",
       },
+      {
+        title: "Open source",
+        description: "GPLv3: the full source is on GitHub, with the same cloud builds that make the installers.",
+      },
     ],
     gallery: [
-      shot("atinamatic-random", "main", 1230, 1050, "A rolled Rock rig: Chaos and RANDOMIZE, the amp panel, an Omni model's gain knob and the FX strip"),
+      shot("atinamatic-random", "main", 1230, 1050, "A rolled Rock rig: Chaos and RANDOMIZE, the amp panel, a GuitarML capture's own knob and the FX strip"),
     ],
     install: {
       platforms: [
@@ -416,9 +420,10 @@ export const productDetails = {
     },
     specs: [
       ["Type", "Amp + FX rig randomizer"],
-      ["Plays", "NAM (A1/A2) · AtiNAMatiC Omni models · GuitarML · AIDA-X · WAV IRs"],
+      ["Plays", "NAM (A1/A2) · GuitarML · AIDA-X · WAV IRs"],
       ["Formats", "VST3 · AU (macOS) · CLAP · Standalone (ASIO on Windows)"],
       ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+      ["Licence", "GNU GPL v3 (open source)"],
     ],
   },
   "nmm-console": {
