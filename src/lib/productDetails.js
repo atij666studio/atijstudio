@@ -349,6 +349,78 @@ export const productDetails = {
     ],
   },
 
+  "atinamatic-random": {
+    headline: "One click. A whole new rig.",
+    overview: [
+      "AtiNAMatiC Random builds a complete guitar rig in one go: an amp capture, a cab IR, the amp's tone, the gate and a pedalboard of effects. Pick a genre, set how wild it may get, and press RANDOMIZE (or the space bar, or a MIDI footswitch) until something grabs you.",
+      "It plays your own captures and IRs, or, with ONLINE on, pulls random ones straight from TONE3000 with your free account. Amps are chosen by their measured gain, not their file names, so Metal gets high-gain captures and Clean gets clean ones.",
+    ],
+    highlights: [
+      {
+        title: "Genre, Dice and Chaos",
+        description: "Seven genres (Metal, Djent, Prog, Rock, Clean, Ambient, Experimental), three dice and a Chaos knob decide how far each roll strays from the genre's sweet spot.",
+      },
+      {
+        title: "Lock what you like",
+        description: "Lock the gain, EQ, cab, gate or FX and keep rolling the rest. Double-click a pedal to re-roll only that one.",
+      },
+      {
+        title: "Your library or TONE3000",
+        description: "Amp, full-rig, cab IR and space IR folders, or Online Random from TONE3000: no searching, just a random capture that fits.",
+      },
+      {
+        title: "Plays every capture",
+        description: "NAM (including A2), AtiNAMatiC Omni models with their knobs, GuitarML and AIDA-X. Two amps can be blended with A / B Mix.",
+      },
+      {
+        title: "Same volume, no clicks",
+        description: "Auto Level keeps every new rig at the same loudness, and new rigs swap in under a short fade while you play.",
+      },
+      {
+        title: "Undo and favourites",
+        description: "32 steps of undo and redo, and favourites that save the whole sound for later.",
+      },
+    ],
+    gallery: [
+      shot("atinamatic-random", "main", 1230, 1050, "A rolled Rock rig: Chaos and RANDOMIZE, the amp panel, an Omni model's gain knob and the FX strip"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `AtiNAMatiC-Random-1.0.0-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Choose the standalone app, VST3 and/or CLAP and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download `AtiNAMatiC-Random-1.0.0-macOS-Installer.pkg` and open it.",
+            "If macOS blocks it, open System Settings > Privacy & Security and click Open Anyway.",
+            "Rescan plug-ins in your DAW. Logic uses the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the Linux archive, extract it and run `./install.sh`.",
+            "Rescan plug-ins in your DAW.",
+          ],
+        },
+      ],
+      after: "Choose an Amp Folder and an IR Folder (or turn ONLINE on and sign in to TONE3000), pick a genre and press RANDOMIZE. In the standalone app, choose your audio interface under SETTINGS.",
+    },
+    specs: [
+      ["Type", "Amp + FX rig randomizer"],
+      ["Plays", "NAM (A1/A2) · AtiNAMatiC Omni models · GuitarML · AIDA-X · WAV IRs"],
+      ["Formats", "VST3 · AU (macOS) · CLAP · Standalone (ASIO on Windows)"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Universal) · Linux x86_64"],
+    ],
+  },
   "nmm-console": {
     headline: "Neural saturation and compression for your mix bus.",
     overview: [

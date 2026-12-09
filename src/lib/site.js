@@ -196,6 +196,28 @@ export const products = [
     },
   },
   {
+    slug: "atinamatic-random",
+    builtOnNam: true,
+    name: "AtiNAMatiC Random",
+    series: "fx",
+    tagline: "One click, a whole new rig: amp, cab, tone and pedals",
+    description:
+      "Press RANDOMIZE and get a complete guitar rig: an amp capture, a cab IR, a coherent tone and a pedalboard, chosen to suit your genre. Use your own NAM, Omni, GuitarML and AIDA-X captures, or pull random ones straight from TONE3000.",
+    tags: ["Amp Sim", "Randomizer", "NAM"],
+    status: "available",
+    version: "v1.0.0",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are published in this public repo.
+    releaseRepo: "atij666studio/atinamatic-random-releases",
+    image: {
+      src: "/screenshots/atinamatic-random/main.webp",
+      alt: "AtiNAMatiC Random with a rolled Rock rig: amp panel, an Omni model's gain knob and the five-pedal FX strip",
+      width: 1230,
+      height: 1050,
+    },
+  },
+  {
     slug: "nmm-console",
     builtOnNam: true,
     name: "NMM Console",
