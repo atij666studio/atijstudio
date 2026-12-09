@@ -416,7 +416,7 @@ export const productDetails = {
           ],
         },
       ],
-      after: "Choose an Amp Folder and an IR Folder (or turn ONLINE on and sign in to TONE3000), pick a genre and press RANDOMIZE. In the standalone app, choose your audio interface under SETTINGS.",
+      after: "Choose an Amp Folder and an IR Folder (or turn ONLINE on and sign in to TONE3000), pick a genre and press RANDOMIZE. In the standalone app, choose your audio interface under SETTINGS. The full user manual (PDF) is in the download window, and the Windows installer adds it to the Start menu.",
     },
     specs: [
       ["Type", "Amp + FX rig randomizer"],
