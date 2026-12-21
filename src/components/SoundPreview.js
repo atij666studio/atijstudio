@@ -59,6 +59,8 @@ function Chooser({ label, items, selected, onPick }) {
 // simulation generated in the browser.
 export default function SoundPreview({ slug, name }) {
   if (presetSlugs.includes(slug)) return <PresetPreview slug={slug} name={name} />;
+  // Only real recordings are shown: products without them get no sound section (no simulations)
+  if (!recordings[slug]?.length) return null;
   return <BypassPreview slug={slug} name={name} />;
 }
 

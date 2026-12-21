@@ -16,8 +16,8 @@
 // Takes without a name show as "Take 1", "Take 2"... The player matches the
 // two versions' loudness, so "on" isn't judged better just for being louder
 // (keepLevels: true in `previews` turns that off, e.g. for a boost pedal).
-// Products without recordings play a browser-generated simulation, and the
-// page says so.
+// Products without recordings show no sound section at all (the simulations
+// below are kept but not shown).
 export const recordings = {};
 
 // PRESET PREVIEWS: the guitar plugins (Neural Stage, AtiNAMatiC Tone,
