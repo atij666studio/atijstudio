@@ -80,7 +80,10 @@ export default function Footer() {
 
       <div className="border-t border-border py-6">
         <p className="shell text-xs text-muted">
-          © {new Date().getFullYear()} {site.name}. All rights reserved.
+          © {new Date().getFullYear()} {site.name}. All rights reserved. ·{" "}
+          <Link href="/legal" className="underline decoration-border underline-offset-4 hover:text-foreground">
+            Legal &amp; trademarks
+          </Link>
         </p>
       </div>
     </footer>

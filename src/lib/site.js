@@ -250,10 +250,14 @@ export const products = [
     series: "tools",
     tagline: "Reference-driven tone matching",
     description:
-      "Load a reference track, let it analyze the sound, and get a suggested NAM capture and signal chain to get your guitar tone closer to the record.",
+      "Load a reference track and it finds the closest amp model in your library, loads it and sets a matching EQ and loudness. LEARN listens to your guitar for an even closer match.",
     tags: ["Tone Matching", "Analysis", "NAM"],
-    status: "coming-soon",
-    downloadUrl: null, // TODO: direct download link
+    status: "available",
+    version: "v1.0.0",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are published in this public repo.
+    releaseRepo: "atij666studio/Nex-Audio-Downloads",
     image: {
       src: "/screenshots/nex-audio/main.webp",
       alt: "Nex Audio tone matcher comparing a reference track to the matched tone",

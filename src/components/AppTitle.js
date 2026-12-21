@@ -102,12 +102,19 @@ const TITLES = {
     ),
   },
   "nex-audio": {
+    // The ATIJ TOOLS faceplate, Nex Audio's colourway: walnut sides, olive plate, Georgia bold italic, amber rule
     scale: 1.2,
-    plate: { background: "#0e0f11" },
+    plate: {
+      background: "#4a4c39",
+      boxShadow: `inset ${u(6)} 0 0 #6b3a1f, inset ${u(-6)} 0 0 #6b3a1f, inset 0 ${u(-2)} 0 #e39a2b`,
+      padding: `${u(12)} ${u(28)}`,
+    },
     content: (
-      <span className="flex flex-col items-start" style={{ fontFamily: VERDANA, fontWeight: 700 }}>
-        <span style={{ fontSize: u(28), color: "#f2a33a", letterSpacing: "0.12em", lineHeight: 1.1 }}>NEXAUDIO</span>
-        <span style={{ fontSize: u(11.5), color: "#9a9790", letterSpacing: "0.06em", marginTop: u(3) }}>
+      <span className="flex flex-col items-start">
+        <span style={{ fontFamily: GEORGIA, fontWeight: 700, fontStyle: "italic", fontSize: u(29), color: "#f0e8d2", lineHeight: 1.1 }}>
+          Nex Audio
+        </span>
+        <span style={{ fontFamily: VERDANA, fontWeight: 700, fontSize: u(8.5), color: "#bdb59d", letterSpacing: "0.2em", marginTop: u(3) }}>
           REFERENCE TONE MATCHER
         </span>
       </span>

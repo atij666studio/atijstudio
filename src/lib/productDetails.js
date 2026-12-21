@@ -1042,11 +1042,11 @@ export const productDetails = {
       },
       {
         title: "Finds your best model",
-        description: "Scores every model in your library by spectrum, brightness and tightness, and loads the closest one.",
+        description: "Ranks every model in your library by how close it, with your cab IR, sounds to the reference, and loads the closest one.",
       },
       {
         title: "Match EQ",
-        description: "Sets a matching EQ automatically. LEARN listens to your guitar for an even closer match, and every band stays draggable.",
+        description: "Sets a matching EQ for the loaded model and cab automatically. LEARN listens to your guitar for about 8 seconds for an even closer match, and every band stays draggable.",
       },
       {
         title: "Full signal chain",
@@ -1062,18 +1062,54 @@ export const productDetails = {
       },
     ],
     gallery: [
-      shot("nex-audio", "main", 1440, 980, "A finished match: reference (orange) vs result (blue)"),
+      shot("nex-audio", "main", 1440, 980, "A finished match: the reference curve and your rig's predicted result"),
       shot("nex-audio", "tour", 864, 588, "Guided tour for first-time users"),
       shot("nex-audio", "presets", 884, 664, "Preset browser"),
-      shot("nex-audio", "tone-match", 584, 238, "Tone match EQ"),
+      shot("nex-audio", "tone-match", 574, 238, "Tone match EQ"),
+      shot("nex-audio", "settings", 620, 634, "Standalone audio settings"),
     ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `Nex-Audio-1.0.0-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Tick what you want (the app, VST3, CLAP, LV2) and finish.",
+            "Rescan plug-ins in your DAW.",
+          ],
+          tip: "Needs a CPU with AVX2 (most PCs from 2015 on).",
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Click Customize and tick what you want: the app, VST3, AU, CLAP, LV2.",
+            "Rescan plug-ins in your DAW. Logic and GarageBand use the AU version.",
+          ],
+          tip: "Apple Silicon and Intel Macs.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the Linux archive and extract it.",
+            "In that folder, run `./install.sh`. It asks whether to install the app, VST3, CLAP and LV2.",
+            "Start it from your applications menu, and rescan plug-ins in your DAW.",
+          ],
+          tip: "`./install.sh --all` installs everything, `--uninstall` removes it.",
+        },
+      ],
+      after: "Nex Audio comes without amp models. Point it at a folder of your own .nam / .json captures, or sign in to TONE3000 inside the app and download captures from there.",
+    },
     specs: [
       ["Type", "Tone matcher and amp rig"],
-      ["Formats", "Standalone · VST3 · LV2 · AU (macOS)"],
-      ["Platforms", "Windows 10/11 64-bit · macOS (Apple Silicon or Intel)"],
+      ["Formats", "Standalone (ASIO on Windows) · VST3 · CLAP · LV2 · AU (macOS)"],
+      ["Platforms", "Windows 10/11 x64 (AVX2) · macOS (Universal) · Linux x86_64"],
       ["Amp models", "NAM (including A2) · Omni models · GuitarML · AIDA-X"],
       ["Cab IRs", ".wav · .aif · .flac"],
       ["References", ".wav · .aif · .mp3 · .flac · .ogg · .m4a"],
+      ["Trademarks", "ASIO is a trademark of Steinberg Media Technologies GmbH, registered in Europe and other countries."],
     ],
   },
 
