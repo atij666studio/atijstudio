@@ -165,7 +165,7 @@ export const products = [
       "Load any .nam capture with dual A1/A2 model stacking, then build your rig on a 32-slot grid with flexible serial and parallel routing: 40+ DSP blocks — amps, cabs, drives, modulation, delays, reverbs and EQs — or your own VST3, AU and LV2 plugins as blocks. Plus scenes, rig capture, a looper, tuner, MIDI learn and 64 factory presets.",
     tags: ["Amp Sim", "Multi-FX", "NAM"],
     status: "available",
-    version: "v1.2.18",
+    version: "v1.3.0",
     price: "Free",
     downloadUrl: null,
     // Code repo is private; installers are published in this public repo.
@@ -182,12 +182,12 @@ export const products = [
     builtOnNam: true,
     name: "AtiNAMatiC Omni",
     series: "fx",
-    tagline: "Amp captures with knobs that really turn — trainer and player",
+    tagline: "Every knob of your amp in one model — trainer and player",
     description:
-      "Train one neural network on several settings of a knob, then turn that knob smoothly in your DAW instead of jumping between snapshots. Also plays regular NAM/A2, AIDA-X and GuitarML models.",
-    tags: ["Omni models", "Trainer", "Player"],
+      "Capture your amp once and train one neural network with every knob live: gain, bass, middle, treble, presence and more. Turn them like the real amp instead of jumping between snapshots. Also plays regular NAM/A2, AIDA-X and GuitarML models.",
+    tags: ["Omni models", "Every knob", "Trainer", "Player"],
     status: "available",
-    version: "v1.0.0",
+    version: "v2.0.0",
     price: "Free",
     downloadUrl: null,
     releaseRepo: "atij666studio/AtiNAMatiC-Omni-Downloads", // public, installers only (code repo is private)

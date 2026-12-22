@@ -190,7 +190,7 @@ export const productDetails = {
         {
           name: "Windows 10/11",
           steps: [
-            "Download the Installer and run `AtiNAMatiC-Tone-v1.2.18-Windows-x64-Setup.exe`.",
+            "Download the Installer and run `AtiNAMatiC-Tone-v1.3.0-Windows-x64-Setup.exe`.",
             "If you see \"Windows protected your PC\", click More info, then Run anyway.",
             "Tick the plug-in formats you want (VST3, CLAP, LV2) and finish. The app is always installed.",
             "Rescan plug-ins in your DAW.",
@@ -220,6 +220,16 @@ export const productDetails = {
       after: "The full user manual (PDF) is in the download window and is installed with the app.",
     },
     changelog: [
+      {
+        version: "v1.3.0",
+        date: "December 2026",
+        items: [
+          "TRAIN LOCALLY now uses the AtiNAMatiC trainer (Windows): our own trainer, written from scratch. It trains on your processor, no GPU needed, as fast as the official NAM trainer on a GPU, and in our test it came out more accurate (full model ESR 0.0095 vs 0.0135, lite 0.0406 vs 0.0469).",
+          "Your captures are still standard .nam (A2) files with loudness metadata, so they play in any NAM player.",
+          "On a PC without AVX2, Tone uses the official NAM trainer as before; on NVIDIA GPUs that trainer is now faster too.",
+          "The ASIO licence notice now uses Steinberg's exact wording.",
+        ],
+      },
       {
         version: "v1.2.18",
         date: "November 2026",
@@ -306,15 +316,28 @@ export const productDetails = {
   },
 
   "atinamatic-omni": {
-    headline: "Turn the knob. Not the preset.",
+    headline: "Turn the knobs. Not the presets.",
     overview: [
-      "Most amp captures that cover a knob are a handful of snapshots that switch at fixed knob positions. AtiNAMatiC Omni trains one neural network that takes the knob's position as an input, so turning the virtual gain knob sweeps the tone smoothly, between and beyond the settings you captured.",
+      "Most amp captures are a handful of snapshots at fixed settings. AtiNAMatiC Omni trains one neural network with every knob of your amp as an input (gain, bass, middle, treble, presence and more), so turning any of them sweeps the tone smoothly, including the settings between the ones you captured.",
+      "Version 2.0 adds our own trainer: WaveNet models with FiLM knob conditioning, where every knob reshapes the sound inside every layer of the model, the way a real circuit does. In our 5-knob test the error across all settings, including knob combinations it never heard, was 0.0011 ESR: about half the error of 1.0's models. It runs on your processor; no GPU or Python setup needed.",
       "It builds on Steven Atkinson's open-source Neural Amp Modeler, extending the idea so a knob becomes part of the model. Capture your amp, train the model, organize your rig and play it, all in one app.",
     ],
     highlights: [
       {
-        title: "Truly continuous",
-        description: "One network conditioned on the knob value, so the sound interpolates between captured settings instead of jumping.",
+        title: "Every knob, one model",
+        description: "One network conditioned on all the knobs you capture, so the sound follows them between captured settings instead of jumping.",
+      },
+      {
+        title: "Our own trainer",
+        description: "WaveNet + FiLM models trained on your CPU (Windows/Linux with AVX2, Apple Silicon Macs). It keeps the best model so far, so you can stop any time.",
+      },
+      {
+        title: "Guided Session",
+        description: "Plans a few hundred short takes at well-spread knob combinations and walks you through them, or runs hands-free over MIDI.",
+      },
+      {
+        title: "Help on hover",
+        description: "Every button and setting explains itself. Experienced users can switch the tips off in the gear menu.",
       },
       {
         title: "Quick Start",
@@ -339,9 +362,11 @@ export const productDetails = {
     ],
     gallery: [
       shot("atinamatic-omni", "main", 802, 1032, "The AtiNAMatiC amp head and 4×12 cab, with Quick Start, Capture, Trainer, Organizer and TONE3000 one click away"),
+      shot("atinamatic-omni", "trainer", 800, 1000, "The Trainer: choose the AtiNAMatiC trainer for every-knob WaveNet + FiLM models"),
     ],
     specs: [
-      ["Type", "Amp-capture trainer and player (the knob is part of the model)"],
+      ["Type", "Amp-capture trainer and player (the knobs are part of the model)"],
+      ["Training", "AtiNAMatiC trainer: Windows/Linux x64 with AVX2, Apple Silicon Macs · Python trainer: GPU or CPU · Google Colab"],
       ["App", "Standalone app with Player, Quick Start, Capture, Trainer, Organizer and TONE3000"],
       ["Plugin", "VST3 · LV2 · AU (macOS) · Standalone"],
       ["Platform", "Windows 10/11 x64 · macOS 11+ (Apple Silicon and Intel) · Linux x64"],
