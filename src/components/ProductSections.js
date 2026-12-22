@@ -164,8 +164,15 @@ export function Install({ details }) {
   );
 }
 
+// Steinberg's licence: every product page that mentions ASIO carries this notice
+const ASIO_NOTICE = "ASIO is a trademark of Steinberg Media Technologies GmbH, registered in Europe and other countries.";
+
 export function Specs({ details }) {
   if (!details?.specs?.length) return null;
+  const specs =
+    JSON.stringify(details).includes("ASIO") && !details.specs.some(([label]) => label === "Trademarks")
+      ? [...details.specs, ["Trademarks", ASIO_NOTICE]]
+      : details.specs;
   return (
     <section className="border-b border-border py-24">
       <div className="shell grid gap-10 lg:grid-cols-[0.6fr_1.4fr]">
@@ -175,7 +182,7 @@ export function Specs({ details }) {
         </Reveal>
         <Reveal delay={0.1}>
           <dl className="divide-y divide-border border-y border-border">
-            {details.specs.map(([label, value]) => (
+            {specs.map(([label, value]) => (
               <div key={label} className="grid gap-1 py-4 sm:grid-cols-[180px_1fr] sm:gap-6">
                 <dt className="text-sm font-medium text-foreground">{label}</dt>
                 <dd className="text-sm text-muted">{value}</dd>
