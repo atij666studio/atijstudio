@@ -16,7 +16,7 @@ const PLATFORMS = [
   { key: "Windows", title: "Windows (64-bit)", match: /windows|win64|win-?x64|\.exe$|\.msi$/i },
   { key: "macOS", title: "macOS (Apple Silicon + Intel)", match: /mac|osx|darwin|\.dmg$|\.pkg$/i },
   // any Linux file that isn't ARM (e.g. "App-1.0-Linux.zip"), and Debian packages ("app_1.0_amd64.deb")
-  { key: "Linux x86_64", title: "Linux x86_64", match: /^(?:(?=.*linux)(?!.*(?:arm64|aarch64)).*|.*_amd64\.deb)$/i },
+  { key: "Linux x86_64", title: "Linux x86_64", match: /^(?:(?=.*linux)(?!.*(?:arm64|aarch64)).*|.*_amd64\.deb|(?!.*(?:arm64|aarch64)).*\.appimage)$/i },
   { key: "Linux ARM64", title: "Linux ARM64 (e.g. Raspberry Pi 5)", match: /^(?=.*linux)(?=.*(arm64|aarch64)).*/i },
   { key: "User manual", title: "User manual", match: /\.pdf$/i, docs: true },
 ];
@@ -24,6 +24,9 @@ const PLATFORMS = [
 // All-in-one installers (e.g. the ONE KNOB Series Setup.exe / .pkg / Linux
 // archive with install.sh) are shown first; when a group has many single
 // files (one per plug-in) they're folded under "Individual plug-ins".
+// Auto-updater files (electron-builder): not for people to download.
+const isUpdaterFile = (name) => /\.(blockmap|yml)$|-mac\.zip$/i.test(name);
+
 const isBundle = (name) => /setup\.exe$|installer\.pkg$|\.pkg$|\.tar\.gz$|\.deb$/i.test(name);
 const FOLD_AFTER = 6;
 
@@ -128,7 +131,7 @@ export default function DownloadButton({ product, className = "btn-primary" }) {
         platform: p.key,
         title: product.downloadTitles?.[p.key] ?? p.title,
         files: (release.assets ?? [])
-          .filter((a) => p.match.test(a.name))
+          .filter((a) => !isUpdaterFile(a.name) && p.match.test(a.name))
           .map((a) => ({ name: a.name, url: a.browser_download_url, size: a.size, label: labelFor(a.name, p.key) })),
       })).filter((g) => g.files.length);
       setState({ status: "ready", version: release.tag_name, date: release.published_at, groups });

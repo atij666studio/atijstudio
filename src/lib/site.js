@@ -81,6 +81,13 @@ export const series = [
     title: "DAW",
     description: "A full studio to record, edit and mix in.",
   },
+  {
+    key: "other",
+    href: "/other",
+    nav: "Other",
+    title: "Other",
+    description: "Apps beyond audio: animation, video and everyday tools.",
+  },
 ];
 
 export const nav = [
@@ -498,6 +505,27 @@ export const products = [
       alt: "Five One Knob plugins side by side: Boost, Dirt, Cab, Cohere and Air",
       width: 2000,
       height: 535,
+    },
+  },
+  {
+    slug: "animora-studio",
+    name: "Animora Studio",
+    series: "other",
+    tagline: "2D sprite and character animation for games",
+    description:
+      "Turns artwork, sprite sheets or short video clips into game animations: remove the background, rig a character, generate animations, edit frames, and export sprite sheets for Unity, Godot, Phaser and other engines. Runs offline; nothing is uploaded.",
+    tags: ["Sprites", "Animation", "Game dev"],
+    status: "available",
+    version: "v0.2.0",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are published in this public repo.
+    releaseRepo: "atij666studio/animora-studio-releases",
+    image: {
+      src: "/screenshots/animora-studio/animate.webp",
+      alt: "Animora Studio's Animate step: a rigged demo knight, its animations and the game templates",
+      width: 1500,
+      height: 900,
     },
   },
   {

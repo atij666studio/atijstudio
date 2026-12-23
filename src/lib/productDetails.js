@@ -1226,6 +1226,83 @@ export const productDetails = {
       ["Price", "Free"],
     ],
   },
+  "animora-studio": {
+    headline: "From artwork to game-ready 2D animation.",
+    overview: [
+      "Animora Studio is a 2D character and sprite animation app for game makers. It takes artwork through six steps: Import, Extract, Rig, Animate, Frame Studio and Export.",
+      "Start from a sprite sheet, a packed sheet with its .json, a single character picture or a short video clip. Animora removes the background, finds the frames, and can rig a character and generate animations from it. Then clean the frames up in the pixel editor and export them for your game engine.",
+      "Everything runs on your computer and works offline. No artwork is uploaded. It's still an early version (0.2.0), so expect rough edges.",
+    ],
+    highlights: [
+      {
+        title: "Sheets, pictures or video",
+        description: "Import PNG, JPG, WebP or GIF, sheets from TexturePacker, Aseprite, Phaser or Pixi, or an MP4, WebM or MOV clip (up to 240 frames).",
+      },
+      {
+        title: "Background removal",
+        description: "Colour-based removal for plain and green-screen backgrounds, plus an optional AI cut-out (U²-Net) for busy ones. It picks the most eye-catching subject, so some pictures need cleaning up afterwards.",
+      },
+      {
+        title: "Rig and animate",
+        description: "Mark the head, arms, legs and weapon, then generate from 14 presets such as idle, walk, run, attack, jump and death. Rigging moves the parts you have; it can't draw views the artwork doesn't show.",
+      },
+      {
+        title: "Frame Studio",
+        description: "A pixel editor and timeline: pencil, fill, selection, layers, onion skin, palettes, hit and hurt boxes, and event tags such as footstep or hit.",
+      },
+      {
+        title: "Test in a mini game",
+        description: "Move, run, jump and attack with the keyboard to check timing. Event tags show up and play a sound.",
+      },
+      {
+        title: "Engine exports",
+        description: "Sprite sheets plus ready ZIPs for Unity, Godot 4, Unreal Paper2D, Phaser and PixiJS, strips for GameMaker and Construct, and animated GIF, PNG and WebP. The Godot export is checked inside Godot; the others follow each format's documented layout.",
+      },
+    ],
+    gallery: [
+      shot("animora-studio", "animate", 1500, 900, "Animate: game templates and pose-to-animation presets for a rigged character"),
+      shot("animora-studio", "rig", 1500, 900, "Rig: the character's parts, joints and root"),
+      shot("animora-studio", "frame-studio", 1500, 900, "Frame Studio: pixel editor, timeline, onion skin and effects"),
+      shot("animora-studio", "export", 1500, 900, "Export: a packed sprite sheet and one-click engine packages"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `Animora-Studio-Setup-0.2.0.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "It installs for your user account and adds Start menu and desktop shortcuts. It updates itself when a new version is out.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the `.dmg`, open it and drag Animora Studio to Applications.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+          ],
+          tip: "Apple Silicon and Intel Macs. The Mac version doesn't update itself: download new versions from this page.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the `.AppImage`.",
+            "Make it executable (Properties › Allow executing as program, or `chmod +x`), then double-click it.",
+          ],
+          tip: "One file that runs on Ubuntu, Mint, Fedora, Debian and most other desktop Linux. It updates itself.",
+        },
+      ],
+      after: "Some iPhone videos use HEVC, which Animora can't open: convert those to MP4 first.",
+    },
+    specs: [
+      ["Type", "2D sprite and character animation app (standalone)"],
+      ["Platforms", "Windows 10/11 x64 · macOS (Apple Silicon and Intel) · Linux x86_64"],
+      ["Imports", "PNG, JPG, WebP, GIF, sprite sheets + .json, MP4 / WebM / MOV clips"],
+      ["Exports", "Unity, Godot 4, Unreal Paper2D, Phaser, PixiJS, GameMaker / Construct strips, GIF, APNG, WebP"],
+      ["Languages", "English, Bahasa Indonesia"],
+      ["Version", "0.2.0 (early)"],
+    ],
+  },
   "atinamatic-midi-extract": {
     headline: "Sing it, hum it, beatbox it. Get MIDI.",
     overview: [
