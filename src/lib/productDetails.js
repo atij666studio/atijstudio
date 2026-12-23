@@ -1138,6 +1138,94 @@ export const productDetails = {
     ],
   },
 
+  "atinamatic-trainer": {
+    headline: "A trainer for NAM and Omni models. Not a player.",
+    overview: [
+      "AtiNAMatiC Trainer records your amp, pedal or rig and trains a .nam model from it. It plays the test signal through your gear, records what comes back, checks the recording, trains, and lets you compare the result with the real thing.",
+      "It goes in six steps, one screen each: Choose, Connect, Capture, Check, Train, Test. Training runs on your own computer, on the CPU, without Python or an online service. How long it takes depends on your computer and the training mode.",
+      "It can also make AtiNAMatiC Omni models (one model with a gain knob), from recordings at several gain settings or from .nam files you already have.",
+      {
+        lead: "It's a trainer only.",
+        text: "It makes model files; it isn't an amp player or plugin. To play what you make, load the .nam files into a NAM player (AtiNAMatiC Tone, or any other NAM player). Omni models need an Omni-capable player: AtiNAMatiC Omni. The Test step lets you try a model through your guitar, but only to check it.",
+      },
+    ],
+    highlights: [
+      {
+        title: "Checked before training",
+        description: "Timing, clipping, background noise and a start-and-end match are checked before training.",
+      },
+      {
+        title: "Quick, Standard or Best",
+        description: "Choose how long to train. Progress, time left and the quality so far are shown while it runs.",
+      },
+      {
+        title: "Compare with the real gear",
+        description: "Switch between the model and the recorded gear on audio the model didn't train on, with a null test and a tone curve.",
+      },
+      {
+        title: "Omni models",
+        description: "Record 3, 5 or 7 gain settings, or use .nam files of the same amp, to make one Omni model with a gain knob. Plays in AtiNAMatiC Omni.",
+      },
+      {
+        title: "Training queue",
+        description: "Record several captures, then train them one after another. Each finished model is saved.",
+      },
+      {
+        title: "Gear tags",
+        description: "Name, gear and tone are written into NAM's standard metadata fields, with a short report of the training.",
+      },
+    ],
+    gallery: [
+      shot("atinamatic-trainer", "1-choose", 1180, 711, "Choose what you're capturing: amp, pedal, amp + cab, or an Omni model with a gain knob"),
+      shot("atinamatic-trainer", "2-connect", 1180, 711, "Connect: the patch diagram, interface settings and a level check with a VU meter"),
+      shot("atinamatic-trainer", "3-capture", 1180, 711, "Capture: the test signal plays through your gear for about 3 minutes"),
+      shot("atinamatic-trainer", "4-check", 1180, 711, "Check: timing, clipping, noise and start-and-end match before any training"),
+      shot("atinamatic-trainer", "5-train", 1180, 711, "Train: Quick, Standard or Best, with the quality so far"),
+      shot("atinamatic-trainer", "6-test", 1180, 711, "Test: MODEL against REAL AMP, the DIFFERENCE null test and the tone curve"),
+      shot("atinamatic-trainer", "omni-record", 1180, 711, "Omni: record your amp at several gain settings, one take each"),
+      shot("atinamatic-trainer", "save-card", 1180, 711, "Save card: name, gear tags and the report card"),
+      shot("atinamatic-trainer", "queue", 1180, 711, "Training queue: train several captures in one go"),
+    ],
+    install: {
+      platforms: [
+        {
+          name: "Windows 10/11",
+          steps: [
+            "Download and run `AtiNAMatiC-Trainer-1.0.0-Setup.exe`.",
+            "If you see \"Windows protected your PC\", click More info, then Run anyway.",
+            "Start AtiNAMatiC Trainer from the Start menu. ASIO drivers work best.",
+          ],
+        },
+        {
+          name: "macOS",
+          steps: [
+            "Download the Installer (`.pkg`) and double-click it. It puts the app in Applications.",
+            "If macOS says it can't be opened, go to System Settings › Privacy & Security, scroll down and click Open Anyway.",
+            "Allow microphone access when asked: that is how macOS lets the app record your interface.",
+          ],
+          tip: "Apple Silicon and Intel Macs, macOS 11 or newer.",
+        },
+        {
+          name: "Linux (x86_64)",
+          steps: [
+            "Download the Linux archive and extract it.",
+            "In that folder, run `./install.sh`. It adds the app to your menu and the `atinamatic-trainer` command.",
+          ],
+          tip: "`./install.sh --uninstall` removes it. Needs Ubuntu 22.04 / Debian 12 or newer. Audio goes through ALSA (PipeWire and PulseAudio provide it too).",
+        },
+      ],
+      after: "To capture you need an audio interface with 2 inputs and 2 outputs, a reamp box, and a load box for an amp head. To play the models you need a NAM player, or AtiNAMatiC Omni for Omni models. The user manual (PDF) is on the download page.",
+    },
+    specs: [
+      ["Type", "Capture and training app (standalone). Not a player or plugin."],
+      ["Plays models in", "Any NAM player (.nam) · AtiNAMatiC Omni (Omni models)"],
+      ["Platforms", "Windows 10/11 x64 · macOS 11+ (Universal) · Linux x86_64"],
+      ["Makes", "Standard .nam models · AtiNAMatiC Omni models (gain knob)"],
+      ["Training", "Built in, on the CPU (AVX2 on Intel/AMD); no Python, no cloud, no GPU"],
+      ["Audio", "48 kHz (other rates resampled) · ASIO on Windows"],
+      ["Price", "Free"],
+    ],
+  },
   "atinamatic-midi-extract": {
     headline: "Sing it, hum it, beatbox it. Get MIDI.",
     overview: [

@@ -287,6 +287,28 @@ export const products = [
     },
   },
   {
+    slug: "atinamatic-trainer",
+    builtOnNam: true,
+    name: "AtiNAMatiC Trainer",
+    series: "tools",
+    tagline: "Capture and train NAM and Omni models (trainer only)",
+    description:
+      "A step-by-step app that records your amp, pedal or rig and trains a .nam model from it on your own computer. It can also make AtiNAMatiC Omni models. It is a trainer only: play the .nam files in any NAM player, and Omni models in AtiNAMatiC Omni.",
+    tags: ["NAM Capture", "Training", "Omni"],
+    status: "available",
+    version: "v1.0.0",
+    price: "Free",
+    downloadUrl: null,
+    // Code repo is private; installers are published in this public repo.
+    releaseRepo: "atij666studio/AtiNAMatiC-Trainer-Downloads",
+    image: {
+      src: "/screenshots/atinamatic-trainer/1-choose.webp",
+      alt: "AtiNAMatiC Trainer's first step: a big source knob to choose amp, pedal, amp + cab or Omni",
+      width: 1180,
+      height: 711,
+    },
+  },
+  {
     slug: "model-memory",
     name: "Model Memory",
     series: "tools",
