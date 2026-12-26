@@ -10,6 +10,7 @@ export const site = {
     "Free audio software: amp sims and pedals, a live rig host, mixing and mastering tools, audio to MIDI, a synth and a DAW. No account, no sign-up.",
   url: "https://atij666studio.github.io/atijstudio", // change if you add a custom domain later (and clear basePath in next.config.mjs)
   email: "atij666studio@gmail.com",
+  goatcounter: "atijstudio", // visitor numbers: https://atijstudio.goatcounter.com (see VisitorCount.js)
   social: {
     github: "https://github.com/",
     twitter: "https://twitter.com/",

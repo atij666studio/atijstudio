@@ -3,6 +3,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MotionProvider from "@/components/motion/MotionProvider";
+import VisitorCount from "@/components/VisitorCount";
 import { site } from "@/lib/site";
 
 const body = Nunito({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }) {
           <main className="flex-1">{children}</main>
           <Footer />
         </MotionProvider>
+        <VisitorCount />
       </body>
     </html>
   );
