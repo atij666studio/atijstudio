@@ -2,7 +2,7 @@ import { asset, site } from "@/lib/site";
 
 export const metadata = {
   title: "Legal & trademarks",
-  description: `Trademark notices for ${site.name} software.`,
+  description: `Trademark notices for ${site.name} software, and how this site counts visits.`,
 };
 
 export default function LegalPage() {
@@ -33,6 +33,22 @@ export default function LegalPage() {
           trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. Other product and company names
           mentioned on this site are the property of their respective owners and are used only to describe
           compatibility.
+        </p>
+
+        <h2 className="mt-12 font-display text-2xl font-semibold tracking-tight">Visitor statistics</h2>
+        <p className="mt-4 text-muted">
+          This site counts page visits and download clicks, so I can see which apps people are interested in. It uses{" "}
+          <a
+            href="https://www.goatcounter.com/help/privacy"
+            target="_blank"
+            rel="noreferrer"
+            className="text-accent-2 underline underline-offset-4"
+          >
+            GoatCounter
+          </a>
+          , which sets no cookies. It records totals for things like the page, the site you came from, browser, system,
+          language, screen size and country. Your IP address is used to work out the country and to avoid counting you
+          twice, and GoatCounter does not save it.
         </p>
       </div>
     </section>
